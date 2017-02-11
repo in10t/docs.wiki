@@ -12,6 +12,7 @@ For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstor
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"cellnum":"1115559999"}' http://in10t.org/register
 
 response:
+
 ` { "status": "ok" } `
 
 ### Step 2
@@ -19,6 +20,7 @@ response:
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' http://in10t.org/setup
 
 response:
+
 `{ "access_token": "xyzabcdefg", 
   "status": "ok" } `
 
@@ -29,6 +31,7 @@ Make note of your access token, you will use this alongside your account name fo
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' http://in10t.org/create
 
 response:
+
 `{ "status": "persona successfully created" }`
 
 You now have a Bot persona which you can customize and create Bots from.
@@ -38,18 +41,21 @@ You now have a Bot persona which you can customize and create Bots from.
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
 
 response: (the default persona asks for the caller's name and then remembers it)
+
 `{"response": "What is your full name?", 
   "response_type": 0}`
 
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Jim Bean"}' http://in10t.org/call
 
 response:
+
 `{"response": "Appreciate that info, thanks", 
   "response_type": 0 }`
 
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Hello"}' http://in10t.org/call
 
 response:
+
 `{"response": "Hello Jim, thanks for checking in", 
   "response_type": 0}`
 
