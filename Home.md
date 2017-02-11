@@ -8,8 +8,8 @@ Make REST calls from code, from your favorite web-services client, browser add-o
 For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)
 ___
 
-### Step 1
-**Register** using your cell # (note: insert your cell # instead of '1115559999')
+### Step 1: Register using your cell # 
+(note: insert your cell # instead of '1115559999')
 ```
 $ curl -i -H "Content-Type: application/json" -X POST -d '{"cellnum":"1115559999"}' http://in10t.org/register
 ```
@@ -20,9 +20,9 @@ response:
 
 ___
 
-### Step 2
-**Setup** your account using the code sent in prior step 
+### Step 2: Setup your account using the code sent in prior step 
 (note: insert your account name instead of 'foo')
+
 ```
 $ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' http://in10t.org/setup
 ```
@@ -36,8 +36,8 @@ Make note of your access token, you will use this alongside your account name fo
 
 ___
 
-### Step 3
-**Create** your first bot persona (note: insert your access token in the payload)
+### Step 3: Create your first bot persona 
+(note: insert your access token in the payload)
 ```
 $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' http://in10t.org/create
 ```
@@ -50,8 +50,8 @@ You now have a Bot persona which you can customize and create Bots from.
 
 ___
 
-### Step 4
-**Call** your bot _for the first time_
+### Step 4: Call your bot _for the first time_
+
 ```
  $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
 ```
