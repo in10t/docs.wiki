@@ -1,4 +1,5 @@
 ![in10t logo](http://in10t.org/images/in10t.png)
+<img src="http://in10t.org/images/in10t.png" width="150">
 # Welcome to in10t Documentation
 
 ## Quick start - 4 simple steps to "Hello World"
@@ -59,6 +60,7 @@ response:
 `{"response": "Hello Jim, thanks for checking in", 
   "response_type": 0}`
 
+___
 
 ## Here's the same call from Chrome Rest Client add-on
 ![ARC example1](http://in10t.org/images/ARCexample1.png)
