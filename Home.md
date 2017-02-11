@@ -7,29 +7,47 @@ Use your favorite web-services client, browser add-on or curl
 For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)
 
 ### Step 1
-**Register** using your cell # (insert your cell # instead of '1115559999')
+**Register** using your cell # (note: insert your cell # instead of '1115559999')
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"cellnum":"1115559999"}' http://in10t.org/register
 
 response:
 ` { "status": "ok" } `
 
 ### Step 2
-**Setup** your account using the code sent in prior step
+**Setup** your account using the code sent in prior step (note: insert your account name instead of 'foo')
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' http://in10t.org/setup
 
+response:
+`{ "access_token": "xyzabcdefg", 
+  "status": "ok" } `
+
+Make note of your access token, you will use this alongside your account name for services calls
+
 ### Step 3
-**Create** your first bot persona
+**Create** your first bot persona (note: insert your access token in the payload)
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' http://in10t.org/create
 
+response:
+`{ "status": "persona successfully created" }`
+
+You now have a Bot persona which you can customize and create Bots from.
+
 ### Step 4
-**Call** your bot
+**Call** your bot _for the first time_
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
 
+response: (the default persona asks for the caller's name)
+`{"response": "What is your full name?", 
+  "response_type": 0}`
+
+> $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Jim Bean"}' http://in10t.org/call
+
 response:
-> {
-  "response": "Hello", 
-  "response_type": 0
-}
+`{"response": "Appreciate that info, thanks", 
+  "response_type": 0 }`
 
+> $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Hello"}' http://in10t.org/call
 
-
+response:
+`{"response": "Hello Jim, thanks for checking in", 
+  "response_type": 0}`
