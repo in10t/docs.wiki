@@ -1,7 +1,7 @@
 ![in10t logo](http://in10t.org/images/in10t.png)
 # Welcome to in10t documentation
 
-## Quick start - _4 simple steps_ to "Hello World"
+## Quick start - 4 simple steps to "Hello World"
 
 Use your favorite web-services client, browser add-on or curl
 
@@ -37,7 +37,7 @@ You now have a Bot persona which you can customize and create Bots from.
 **Call** your bot _for the first time_
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
 
-response: (the default persona asks for the caller's name)
+response: (the default persona asks for the caller's name and then remembers it)
 `{"response": "What is your full name?", 
   "response_type": 0}`
 
@@ -52,3 +52,6 @@ response:
 response:
 `{"response": "Hello Jim, thanks for checking in", 
   "response_type": 0}`
+
+Here's the same call from Chrome Rest Client add-on
+![ARC example1](http://in10t.org/images/ARCexample1.png)
