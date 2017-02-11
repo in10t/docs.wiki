@@ -4,6 +4,7 @@
 ## Quick start - _4 simple steps_ to "Hello World"
 
 Use your favorite web-services client, browser add-on or curl
+
 For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)
 
 ### Step 1
