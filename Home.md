@@ -21,7 +21,8 @@ response:
 ___
 
 ### Step 2
-**Setup** your account using the code sent in prior step (note: insert your account name instead of 'foo')
+**Setup** your account using the code sent in prior step 
+(note: insert your account name instead of 'foo')
 ```
 $ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' http://in10t.org/setup
 ```
