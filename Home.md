@@ -4,11 +4,12 @@
 ## Quick start - _4 simple steps_ to "Hello World"
 
 Use your favorite web-services client, browser add-on or curl
-For Chrome we recommend [https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US](ARC)
+For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)
 
 ### Step 1
-**Register** using your cell #
+**Register** using your cell # (insert your cell # instead of '1115559999')
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"cellnum":"1115559999"}' http://in10t.org/register
+> { "status": "ok" }
 
 ### Step 2
 **Setup** your account using the code sent in prior step
