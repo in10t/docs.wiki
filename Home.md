@@ -3,7 +3,7 @@
 
 ## Quick start - 4 simple steps to "Hello World"
 
-Use your favorite web-services client, browser add-on or curl
+Make REST calls from code, from your favorite web-services client, browser add-on or curl
 
 For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)
 ___
@@ -65,6 +65,20 @@ response:
 
 `{"response": "Hello Jim, thanks for checking in", 
   "response_type": 0}`
+
+___
+
+## Here's the same call from Python
+`import requests
+url = 'http://0.0.0.0:5000/call'
+payload = {"access_token":"4417ace428", "account":"MyAccount", "persona":"one", "userID":"1234",  "msg":"Hello"}
+headers = {'content-type': 'application/json'}
+response = requests.post(url, data=json.dumps(payload), headers=headers)`
+
+response:
+
+`{'response': 'Hello', 'response_type': 0}`
+
 
 ___
 
