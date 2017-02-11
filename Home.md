@@ -20,8 +20,8 @@ response:
 
 ___
 
-### Step 2: Setup your account using the code sent in prior step 
-(note: insert your account name instead of 'foo')
+### Step 2: Setup your account
+(note: insert your account name instead of 'foo' and use code sent in prior step )
 
 ```
 $ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' http://in10t.org/setup
@@ -50,7 +50,7 @@ You now have a Bot persona which you can customize and create Bots from.
 
 ___
 
-### Step 4: Call your bot _for the first time_
+### Step 4: Call your bot for the first time
 
 ```
  $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
