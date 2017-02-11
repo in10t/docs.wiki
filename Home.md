@@ -1,5 +1,5 @@
 <img src="http://in10t.org/images/in10t.png" width="250">
-# Welcome to in10t Documentation
+# in10t Documentation
 
 ## Quick start - 4 simple steps to "Hello World"
 
