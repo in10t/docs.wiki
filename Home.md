@@ -19,8 +19,9 @@
 **Call** your bot
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"<yourtoken>", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
 
+response:
 > {
-  "response": "Hello Jim, thanks for checking in", 
+  "response": "Hello", 
   "response_type": 0
 }
 
