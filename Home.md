@@ -53,5 +53,7 @@ response:
 `{"response": "Hello Jim, thanks for checking in", 
   "response_type": 0}`
 
+
 Here's the same call from Chrome Rest Client add-on
 ![ARC example1](http://in10t.org/images/ARCexample1.png)
+![ARC example2](http://in10t.org/images/ARCexample2.png)
