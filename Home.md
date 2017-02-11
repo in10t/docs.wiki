@@ -4,11 +4,25 @@
 ## Quick start - _4 simple steps_ to "Hello World"
 
 ### Step 1
+**Register** using your cell #
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"cellnum":"<yourcell#>"}' http://in10t.org/register
 
 ### Step 2
+**Setup** your account using the code sent in prior step
 > $ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"<yourcode>", "account":"foo", "cellnum":"<yourcell#>"}' http://in10t.org/setup
 
+### Step 3
+**Create** your first bot persona
+> $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"<yourtoken>", "account":"foo", "persona":"first"}' http://in10t.org/create
+
+### Step 4
+**Call** your bot
+> $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"<yourtoken>", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
+
+> {
+  "response": "Hello Jim, thanks for checking in", 
+  "response_type": 0
+}
 
 
 
