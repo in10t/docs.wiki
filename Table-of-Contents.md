@@ -5,6 +5,6 @@
 
 ### [Basic Concepts](https://github.com/in10t/docs/wiki/Basic-Concepts)
 
-### Anatomy of an Intent
+### [Anatomy of an Intent](https://github.com/in10t/docs/wiki/Anatomy-of-an-Intent)
 
 ### Services
