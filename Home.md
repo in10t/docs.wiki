@@ -1,5 +1,7 @@
 <img src="http://in10t.org/images/in10t.png" width="250">
-# in10t Documentation - [Table of Contents](https://github.com/in10t/docs/wiki/Table-of-Contents)
+# in10t Documentation 
+
+[Table of Contents](https://github.com/in10t/docs/wiki/Table-of-Contents)
 
 ## Quick start - 4 simple steps to "Hello World"
 
