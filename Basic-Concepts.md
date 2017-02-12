@@ -20,22 +20,13 @@ Each intent is a conversational exchange, from simple _"Hello"_ -> _"Hello again
 a simple intent:
 ```
 	{"tag": "farewell",
-         "patterns": [
-		"Goodbye",
-		"Talk to you later",
-		"Bye",
-		"Goodnight"
-	    ],
+         "patterns": [ "Goodbye", "Talk to you later", "Bye", "Goodnight" ],
          "responses": [
             {"order": 0,
              "condition": "True",
-             "replies": [
-		"Have a great day",
-		"Talk again soon",
-		"Goodbye for now"
-			]
+             "replies": [ "Have a great day", "Talk again soon", "Goodbye for now" ]
               }
-            ]
-          }
+          ]
+        }
 ```
 
