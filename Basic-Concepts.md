@@ -57,7 +57,7 @@ Each response has a condition that is evaluated before the response is processed
 
 The simplest condition is: `"condition": "True"`
 
-
+Conditions can check for session information, user information, entity extracted data, etc.
 
 
 
