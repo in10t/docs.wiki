@@ -55,7 +55,7 @@ ___
 
 Each response has a condition that is evaluated before the response is processed, in this way the conversational flow can easily 'branch' based on information, either persisted or from the current session.
 
-
+The simplest condition is: `"condition": "True"`
 
 
 
