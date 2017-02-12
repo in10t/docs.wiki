@@ -29,4 +29,19 @@ a simple intent:
       ]
 }
 ```
+Each intent established multiple 'patterns' and one or more 'responses'.
+
+The *intent* is the key construct in the in10t framework. It is the central element of conversation. A conversation will span multiple intents seamlessly.
+
+**Pattern**
+
+Each pattern is an example of user input associated with an intent. The in10t framework takes the patterns and builds a neural-network from which to classify input.
+
+**Responses**
+
+Each response is a step in the intent's conversational flow. Responses can be replies, questions, specific actions (eg. remembering information) or a referral to another intent.
+
+
+
+
 
