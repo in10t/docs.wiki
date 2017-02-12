@@ -83,11 +83,19 @@ ___
 
 ## Here's the same call from Python
 ```
-import requests
-url = 'http://0.0.0.0:5000/call
-payload = {"access_token":"4417ace428", "account":"MyAccount", "persona":"one", "userID":"1234",  "msg":"Hello"}
-headers = {'content-type': 'application/json'}
-response = requests.post(url, data=json.dumps(payload), headers=headers)
+import requests, json
+
+URL = 'http://0.0.0.0:5000/call'
+ACCESS_TOKEN = '4417ace428'
+ACCOUNT = 'MyAccount'
+
+def callBot(msg, persona, userID):
+    payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":persona, "userID":userID,  "msg":msg}
+    headers = {'content-type': 'application/json'}
+    response = requests.post(url, data=json.dumps(payload), headers=headers)
+    return response.json()
+
+callBot("Hi", 'one', '1234')
 ```
 
 response:
