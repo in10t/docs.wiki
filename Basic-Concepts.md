@@ -9,9 +9,13 @@ The in10t framework is a Cloud-based auto-response service, allowing you to buil
 
 Your in10t account allows you to create and develop multiple chat-bot 'personas', each one carrying a conversation with multiple users.
 
+___
+
 **Persona**
 
 Each persona is a collection of intent structures which describe conversational flow
+
+___
 
 **Intent**
 
@@ -33,13 +37,26 @@ Each intent established multiple 'patterns' and one or more 'responses'.
 
 The *intent* is the key construct in the in10t framework. It is the central element of conversation. A conversation will span multiple intents seamlessly.
 
+___
+
 **Pattern**
 
 Each pattern is an example of user input associated with an intent. The in10t framework takes the patterns and builds a neural-network from which to classify input.
 
+___
+
 **Responses**
 
 Each response is a step in the intent's conversational flow. Responses can be replies, questions, specific actions (eg. remembering information) or a referral to another intent.
+
+___
+
+**Condition**
+
+Each response has a condition that is evaluated before the response is processed, in this way the conversational flow can easily 'branch' based on information, either persisted or from the current session.
+
+
+
 
 
 
