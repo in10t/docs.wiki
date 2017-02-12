@@ -86,16 +86,18 @@ ___
 import requests, json
 
 URL = 'http://0.0.0.0:5000/call'
+# insert your credentials here
 ACCESS_TOKEN = '4417ace428'
 ACCOUNT = 'MyAccount'
+PERSONA = 'one'
 
-def callBot(msg, persona, userID):
-    payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":persona, "userID":userID,  "msg":msg}
+def callBot(msg, userID):
+    payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID,  "msg":msg}
     headers = {'content-type': 'application/json'}
     response = requests.post(url, data=json.dumps(payload), headers=headers)
     return response.json()
 
-callBot("Hi", 'one', '1234')
+callBot("Hi", '1234')
 ```
 
 response:
