@@ -91,6 +91,7 @@ URL = 'http://0.0.0.0:5000/call'
 # insert your credentials here
 ACCESS_TOKEN = '4417ace428'
 ACCOUNT = 'MyAccount'
+# specify the persona
 PERSONA = 'one'
 
 def callBot(msg, userID):
