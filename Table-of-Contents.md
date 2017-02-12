@@ -3,6 +3,8 @@
 
 ### [Quick Start](https://github.com/in10t/docs/wiki)
 
+### Basic Concepts
+
 ### Anatomy of an Intent
 
 ### Services
