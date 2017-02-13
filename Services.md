@@ -88,7 +88,7 @@ curl -i -X POST -F name=intents_foo.json -F access_token="your_token" -F account
 
 response:
 
-`_(the file contents)_`
+`(the file contents)`
 
 ___
 
