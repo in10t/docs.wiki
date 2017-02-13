@@ -10,8 +10,12 @@ import twilio.twiml
 app = Flask(__name__)
 
 @app.route("/", methods=['GET', 'POST'])
-def hello_monkey():
-    """Respond to incoming calls with a simple text message."""
+def message():
+    msg_from = request.values.get("From", None)
+    msg_to = request.values.get("To", None)
+    msg = request.values.get("Body", None)
+
+    response, response_type = bots.call_bot(msg_from, msg, restore=True)
 
     resp = twilio.twiml.Response()
     resp.message("Hello World")
