@@ -7,4 +7,4 @@
 
 ### [Anatomy of an Intent](https://github.com/in10t/docs/wiki/Anatomy-of-an-Intent)
 
-### Services
+### [Services](https://github.com/in10t/docs/wiki/Services)
