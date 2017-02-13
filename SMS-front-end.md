@@ -23,6 +23,11 @@ def callBot(msg, userID):
 ___
 
 ```
+# Twilio account info
+account_sid = "AC11ba41d6..."
+auth_token = "6789333f6f..."
+account_num = "..."
+
 from flask import Flask, request, redirect
 import twilio.twiml
 
@@ -30,18 +35,15 @@ app = Flask(__name__)
 
 @app.route("/", methods=['GET', 'POST'])
 def message():
-    msg_from = request.values.get("From", None)
-    msg_to = request.values.get("To", None)
-    msg = request.values.get("Body", None)
-
-    # create our in10t key
-    key = "%s_%s_%s" % (ACCOUNT, PERSONA, msg_from)
+    msg_from = request.values.get("From", None)     # the user's cellnum
+    msg_to = request.values.get("To", None)         # your service's number
+    msg = request.values.get("Body", None)          # the message sent from user
 
     # get the inbound message via twilio service
-    resp = twilio.twiml.Response()
+    message = twilio.twiml.Response()
 
-    # call our in10t framework
-    response, response_type = bots.call_bot(key, resp, restore=True)
+    # call our in10t framework, use the cell # as userID
+    response, response_type = bots.callBot(message, msg_from)
 
     # send back response
     client.messages.create(to=msg_from, from_= account_num, body=response)
