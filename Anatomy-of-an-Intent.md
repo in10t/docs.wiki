@@ -14,7 +14,7 @@ The directory structure for each account is as follows:
 
 The file 'intents_foo.json' is created to handle intents within a conversational flow called 'foo'
 
-The intents json structure is as follows:
+An intents json structure is as follows:
 
 ```
 {"intents": [
@@ -40,4 +40,18 @@ The intents json structure is as follows:
   ]
 }
 ```
+
+Let's dissect this:
+
+Each intents file begins with the 'intents' top-level structure:
+
+`{"intents": [ `
+
+Each intents can have one or more tags, each tag is the label for a single intent.
+
+`    {"tag": "ask_name",`
+
+Each tag can have multiple patterns, each pattern is representative of the input sentence for the tag.
+
+`        "patterns": [ "What's your name", "What is your name", "How do I refer to you", "Who are you" ], `
 
