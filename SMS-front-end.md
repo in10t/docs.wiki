@@ -3,7 +3,7 @@
 
 We can front-end in10t for SMS messaging using Twilio
 
-We can create a simple wrapper for our web-services call, from our quick-start guide.
+We can create a simple wrapper for our web-services call, [from our quick-start guide](https://github.com/in10t/docs/wiki).
 ```
 import requests, json
 
@@ -34,13 +34,22 @@ def message():
     msg_to = request.values.get("To", None)
     msg = request.values.get("Body", None)
 
-    response, response_type = bots.call_bot(msg_from, msg, restore=True)
+    # create our in10t key
+    key = "%s_%s_%s" % (ACCOUNT, PERSONA, msg_from)
 
+    # get the inbound message via twilio service
     resp = twilio.twiml.Response()
-    resp.message("Hello World")
-    return str(resp)
+
+    # call our in10t framework
+    response, response_type = bots.call_bot(key, resp, restore=True)
+
+    # send back response
+    client.messages.create(to=msg_from, from_= account_num, body=response)
+
+    return
 
 if __name__ == "__main__":
     app.run(debug=True)
+
 ```
 
