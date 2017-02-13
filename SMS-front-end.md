@@ -3,6 +3,25 @@
 
 We can front-end in10t for SMS messaging using Twilio
 
+We can create a simple wrapper for our web-services call, from our quick-start guide.
+```
+import requests, json
+
+URL = 'http://0.0.0.0:5000/call'
+# insert your credentials here
+ACCESS_TOKEN = '4417ace428'
+ACCOUNT = 'MyAccount'
+# specify the persona
+PERSONA = 'one'
+
+def callBot(msg, userID):
+    payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID,  "msg":msg}
+    headers = {'content-type': 'application/json'}
+    response = requests.post(url, data=json.dumps(payload), headers=headers)
+    return response.json()
+```
+___
+
 ```
 from flask import Flask, request, redirect
 import twilio.twiml
