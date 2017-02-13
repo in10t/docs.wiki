@@ -6,8 +6,9 @@ Each intent is a json structure within an intents file within a persona.
 The structure is as follows:
 
 * account
-* * persona
-* * * intent file: intents_foo.json
-* * * data
-* * * * user_1234.json
+* --- persona
+* ------- intent file: intents.json
+* ------- intent file: intents_foo.json
+* ------- data
+* ------------ user_1234.json
 
