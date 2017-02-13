@@ -47,7 +47,7 @@ Each intents file begins with the 'intents' top-level structure:
 
 `{"intents": [ `
 
-Each intents can have one or more tags, each tag is the label for a single intent.
+Each intents can have one or more tags (a list [] of tags), each tag is the label for a single intent.
 
 `    {"tag": "ask_name",`
 
@@ -55,3 +55,32 @@ Each tag can have multiple patterns, each pattern is representative of the input
 
 `        "patterns": [ "What's your name", "What is your name", "How do I refer to you", "Who are you" ], `
 
+Each tag can have one or more responses (a list [] of responses).
+
+`         "responses": [ `
+
+Each response has the following elements:
+
+An order in which to process each response.
+
+`            {"order": 0,`
+
+A condition for the response being carried out.
+
+`             "condition": "not element_in('name','user')",`
+
+Each response _may_ also have the following:
+
+A reply:
+
+`             "replies": [ "My name is Intuit, [@user.first_name]", "please call me Intuit" ] `
+
+One or more actions (a list [] of actions):
+
+`             "actions": ["element_set('user', 'name', @session.user_name)"] `
+
+An ask (a list [] of questions for the ask):
+
+`             "asks": [ "What is your full name?" ],`
+
+And each ask can have options such as the question type, its choices, and the session variable to set.
