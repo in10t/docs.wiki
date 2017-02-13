@@ -63,7 +63,7 @@ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_to
 
 response:
 
-`_(the file contents)_`
+`(the file contents)`
 
 ___
 
@@ -75,7 +75,7 @@ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_to
 
 response:
 
-`_(your intent and data directory contents)_`
+`(your intent and data directory contents)`
 
 ___
 
