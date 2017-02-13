@@ -67,7 +67,7 @@ response:
 
 ___
 
-### /Dowload
+### /Dowload (list)
 List files for your account/persona
 ```
 curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"?"}' http://0.0.0.0:5000/download > intents_foo.json
