@@ -12,3 +12,32 @@ The directory structure for each account is as follows:
 * ______ data
 * _________ user_**[userID]**.json
 
+The file 'intents_foo.json' is created to handle intents within a conversational flow called 'foo'
+
+The intents json structure is as follows:
+
+```
+{"intents": [
+    {"tag": "ask_name",
+        "patterns": [ "What's your name", "What is your name", "How do I refer to you", "Who are you" ],
+         "responses": [
+            {"order": 0,
+             "condition": "not element_in('name','user')",
+             "asks": [ "What is your full name?" ],
+             "variable": "user_name",
+             "type": "text",
+             "actions": [
+                "element_set('user', 'name', @session.user_name) if check_fullname(@session.user_name)",
+                "element_set('user', 'first_name', first_word(@session.user_name) ) if check_fullname(@session.user_name)"
+			]
+            }
+            {"order": 10,
+             "condition": "element_in('first_name','user')",
+             "replies": [ "My name is Intuit, [@user.first_name]", "please call me Intuit" ]
+            }
+         ]
+    }
+  ]
+}
+```
+
