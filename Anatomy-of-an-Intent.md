@@ -5,10 +5,10 @@ Each intent is a json structure within an intents file within a persona.
 
 The structure is as follows:
 
-* account
-* ___ persona
-* ______ intent file: intents.json
-* ______ intent file: intents_foo.json
-* ______ data
-* _________ user_1234.json
+[account]
+___ [persona]
+______ intent file: intents.json
+______ intent file: intents_foo.json
+______ data
+_________ user_1234.json
 
