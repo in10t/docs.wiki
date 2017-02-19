@@ -140,7 +140,7 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
 So now we can call the bot with a new userID, this would be an ID from your system, perhaps a cell #, an account # or some other unique value:
 
 ```
-curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json"
+curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 
 HTTP/1.0 201 CREATED
 Content-Type: application/json
@@ -157,13 +157,13 @@ Date: Sun, 19 Feb 2017 18:04:03 GMT
 Notice that the default on-ramp is insisting on acquiring the user's full name, so let's provide that.
 
 ```
-curl -i http://in10t.org/call -X POST -d '{"msg":"Jim Bean", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json"
+curl -i http://in10t.org/call -X POST -d '{"msg":"Jim Bean", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 ```
 
 We can now ask about our orders:
 
 ```
-curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json" 
+curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" 
 HTTP/1.0 201 CREATED
 Content-Type: application/json
 Content-Length: 78
@@ -179,7 +179,7 @@ Date: Sun, 19 Feb 2017 20:48:33 GMT
 You can add a debug parameter to see more information about intent processing. The **probability** of the sentence "What's up with my order?" for the new intent and the **condition** for its response are displayed in the debug list.
 
 ```
-curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234", "debug":""}' -H "Content-Type: application/json"
+curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "debug":"", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json"
 
 {
   "debug": [
@@ -211,7 +211,8 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
 
 The data file is a JSON structure containing **element** names and date/value tuples, within each **namespace**. In this case the namespace is 'user', the elements are 'name' and 'first_name' (derived). In this way we capture longitudinal data within an unlimited number of namespaces and elements.
 
-`{
+```
+{
     "first_name": [
         {
             "date": "02/19/2017",
@@ -224,7 +225,9 @@ The data file is a JSON structure containing **element** names and date/value tu
             "value": "Jim Bean"
         }
     ]
-}`
+}
+
+```
 
 Because you can upload/download these data files (same as with intent files) you have programmatic control of both the intents and the contextual data associated with them.
 
