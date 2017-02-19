@@ -113,8 +113,10 @@ curl -i -X POST -F name=intents_foo.json -F access_token="your_token" -F account
 ```
 
 `{
-  "status": "upload successful to ../Bot/foo/Demo/intents_orders.json"
+  "status": "upload successful to ../Bot/MyAccount/one/intents_orders.json : updating synapses"
 }`
+
+Notice the status **updating synapses**, the system will rebuild the neural-network for intent classification given any new intent patterns.
 
 Our new file is now on our list:
 
@@ -131,3 +133,38 @@ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_to
   ]
 }`
 
+So now we can call the bot with something similar to the new intent patterns:
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234",  "msg":"what is the status of my order?"}' http://0.0.0.0:5000/call
+HTTP/1.0 201 CREATED
+Content-Type: application/json
+Content-Length: 73
+Server: Werkzeug/0.11.11 Python/3.5.2
+Date: Sun, 19 Feb 2017 18:04:03 GMT
+
+{
+  "response": "Let me look into that for you", 
+  "response_type": 0
+}
+```
+
+You can add a debug parameter to see more information about intent processing. The probability of the sentence 'Wondering about my order' for the new intent and the condition for its response are displayed in the debug list.
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"4417ace428", "account":"MyAccount", "persona":"one", "userID":"1234", "msg":"Wondering about my order?", "debug":""}' http://0.0.0.0:5000/call
+HTTP/1.0 201 CREATED
+Content-Type: application/json
+Content-Length: 155
+Server: Werkzeug/0.11.11 Python/3.5.2
+Date: Sun, 19 Feb 2017 18:06:52 GMT
+
+{
+  "debug": [
+    "intent: ('check_orders', 0.83133070593781855)", 
+    "0: condition: True"
+  ], 
+  "response": "Happy to help", 
+  "response_type": 1
+}
+```
