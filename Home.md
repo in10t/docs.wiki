@@ -97,7 +97,7 @@ PERSONA = 'one'
 def callBot(msg, userID):
     payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID,  "msg":msg}
     headers = {'content-type': 'application/json'}
-    response = requests.post(url, data=json.dumps(payload), headers=headers)
+    response = requests.post(URL, data=json.dumps(payload), headers=headers)
     return response.json()
 
 callBot("Hi", '1234')
