@@ -46,7 +46,9 @@ You can download any of these files with the /download endpoint
 curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo", "file":"onramp.json"}' http://in10t.org/download > onramp.json
 ```
 
-After removing the response header info we have our onramp structure for this persona. The on-ramp structure provides a set of steps for the pattern 'take my basic information', which is called by the system with each new user. We'll modify this later to provide the on-ramp conversational experience we want for this persona.
+After removing the response header info we have our onramp structure for this persona. The on-ramp structure provides a set of steps for the pattern 'take my basic information', which is called by the system with each new user.
+
+For now, let's assume that the on-ramp asks for the user's first/last name, this will be satisfied with an intent within intents_questions structure, satisfying the pattern 'this is my name'.
 
 ```
 {"intents": [
@@ -133,10 +135,11 @@ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_to
   ]
 }`
 
-So now we can call the bot with something similar to the new intent patterns:
+So now we can call the bot with a new userID, this would be an ID from your system, perhaps a cell #, an account # or some other unique value:
 
 ```
-curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234",  "msg":"what is the status of my order?"}' http://0.0.0.0:5000/call
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234",  "msg":"hello"}' http://0.0.0.0:5000/call
+
 HTTP/1.0 201 CREATED
 Content-Type: application/json
 Content-Length: 73
@@ -144,7 +147,29 @@ Server: Werkzeug/0.11.11 Python/3.5.2
 Date: Sun, 19 Feb 2017 18:04:03 GMT
 
 {
-  "response": "Let me look into that for you", 
+  "response": "What is your full name?", 
+  "response_type": 0
+}
+```
+
+Notice that the default on-ramp is insisting on acquiring the user's full name, so let's provide that.
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234",  "msg":"Jim Bean"}' http://0.0.0.0:5000/call
+```
+
+We can now ask about our orders:
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234", "msg":"Checking status of my order?"}' http://0.0.0.0:5000/call
+HTTP/1.0 201 CREATED
+Content-Type: application/json
+Content-Length: 78
+Server: Werkzeug/0.11.11 Python/3.5.2
+Date: Sun, 19 Feb 2017 20:48:33 GMT
+
+{
+  "response": "Sure thing, happy to check on that", 
   "response_type": 0
 }
 ```
