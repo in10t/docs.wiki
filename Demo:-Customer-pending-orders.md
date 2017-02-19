@@ -169,13 +169,13 @@ or using our Python [convenience function](https://github.com/in10t/docs/wiki/Se
 
 ```
 from callBot import callBot
-callBot("Hi", "Checking status of my order?")
+callBot("Checking status of my order?", '1234')
 ```
 
 You can add a debug parameter to see more information about intent processing. The **probability** of the sentence "What's up with my order?" for the new intent and the **condition** for its response are displayed in the debug list.
 
 ```
-callBot("Hi", "Checking status of my order?", debug=True)
+callBot("Checking status of my order?", '1234', debug=True)
 
 {
   "debug": [
@@ -226,4 +226,77 @@ The data file is a JSON structure containing **element** names and date/value tu
 
 Because you can upload/download these data files (same as with intent files) you have programmatic control of both the intents and the contextual data associated with them.
 
+### Step 4 add a few stateless intents for common questions
 
+Let's add to our intent_orders structure, additional intents to handle common questions. These will be simple stateless intents.
+
+**intents_orders.json**
+```
+{"intents": [
+        {"tag": "check_orders",
+         "patterns": [
+		"What's the status of my order",
+                "Want to check on my orders",
+		"Can I get an update on my orders"
+	 ],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "replies": [
+		"Sure thing, happy to check on that",
+		"Let me look into that for you right now",
+		"Happy to help you with that"
+		]
+            }
+         ]
+        },
+
+        {"tag": "check_hours",
+         "patterns": [
+		"When are you open",
+                "What are your hours",
+		"What times can I come there"
+	 ],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "replies": [
+		"We're open MON-FRI 9am-6pm, WEEKENDS noon-6pm"
+		]
+            }
+         ]
+        },
+        {"tag": "check_payment",
+         "patterns": [
+		"Do you accept credit cards",
+                "Can I use my card to pay",
+		"Are credit or debit cards acceptable"
+	 ],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "replies": [
+		"We accept Mastercard and VISA credit cards"
+		]
+            }
+         ]
+        }
+    ]
+}
+```
+
+and upload your changes
+
+```
+curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json
+```
+
+And now we can ask more questions
+
+```
+callBot("can I use my Mastercard?", '1234')
+
+{
+  "response": "We accept Mastercard and VISA credit cards",
+  "response_type": 1
+}
