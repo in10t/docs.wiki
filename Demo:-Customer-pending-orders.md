@@ -106,3 +106,28 @@ Let's start with a simple reply to typical conversational patterns for checking 
     ]
 }
 ```
+
+We use the /upload endpoint to upload this to our account/persona. Notice the slightly different parameter structure as this is a multi-part POST with a file.
+```
+curl -i -X POST -F name=intents_foo.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json http://in10t.org/upload
+```
+
+`{
+  "status": "upload successful to ../Bot/foo/Demo/intents_orders.json"
+}`
+
+Our new file is now on our list:
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo", "file":"?"}' http://in10t.org/download
+```
+
+`{
+  "files": [
+    "intents_questions.json", 
+    "intents_orders.json", 
+    "intents.json", 
+    "onramp.json"
+  ]
+}`
+
