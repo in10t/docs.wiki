@@ -20,3 +20,19 @@ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_to
   "status": "persona successfully created"
 }
 `
+
+### Step 2 Download intents files
+
+It's useful to see the list of default intents files from our persona create step above. To do this we use the /download endpoint with a "file":"?" parameter.
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"4417ace428", "account":"MyAccount", "persona":"Demo", "file":"?"}' http://in10t.org/download
+```
+`{
+  "files": [
+    "intents_questions.json", 
+    "intents.json", 
+    "onramp.json"
+  ]
+}
+`
