@@ -1,13 +1,13 @@
 <img src="http://in10t.org/images/in10t.png" width="250">
 # Basic Concepts
 
-The in10t framework is a Cloud-based auto-response service, allowing you to build intents for chat-bots.
+The in10t framework is a Cloud-based auto-response service, allowing you to build stateful intents for chat-bots.
 
 ## Concepts
 
 **Account**
 
-Your in10t account allows you to create and develop multiple chat-bot 'personas', each one carrying a conversation with multiple users.
+Your in10t account allows you to create and develop multiple chat-bot 'personas', each one carrying a conversation with multiple users. Each conversation is stateful and carries context.
 
 ___
 
