@@ -23,7 +23,7 @@ curl -i http://in10t.org/create -X POST -d '{"persona":"Demo", "access_token":"y
 
 ### Step 2 Download intents files
 
-It's useful to see the list of default intents files from our persona create step above. To do this we use the /download endpoint with a "file":"?" parameter.
+It's useful to see the list of default intents files from our persona create step above. To do this we use the **/download** endpoint with a **"file":"?"** parameter.
 
 ```
 curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
@@ -42,7 +42,7 @@ we can now see a list of files created for the new persona:
 * intents.json - default conversational intents for a new persona
 * intents_questions.json - default conversational questions
 
-You can download any of these files with the /download endpoint
+You can download any of these files with the **/download** endpoint
 ```
 curl -i http://in10t.org/download -X POST -d '{"file":"onramp.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > onramp.json
 ```
@@ -111,7 +111,7 @@ Let's start with a simple reply to typical conversational pattern for checking o
 }
 ```
 
-We use the /upload endpoint to upload this to our account/persona. Notice the slightly different parameter structure as this is a multi-part POST with a file.
+We use the **/upload** endpoint to upload this to our account/persona. Notice the slightly different parameter structure as this is a multi-part POST with a file.
 ```
 curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json
 ```
@@ -137,7 +137,7 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
   ]
 }`
 
-So now we can call the bot with a new userID, this would be an ID from your system, perhaps a cell #, an account # or some other unique value:
+So now we can call the bot with a new userID and our **/call** endpoint, this would be an ID from your system, perhaps a cell #, an account # or some other unique value:
 
 ```
 curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
@@ -169,7 +169,7 @@ or using our Python [convenience function](https://github.com/in10t/docs/wiki/Se
 
 ```
 from callBot import callBot
-callBot("Hi", '1234')
+callBot("Hi", "Checking status of my order?")
 ```
 
 You can add a debug parameter to see more information about intent processing. The **probability** of the sentence "What's up with my order?" for the new intent and the **condition** for its response are displayed in the debug list.
