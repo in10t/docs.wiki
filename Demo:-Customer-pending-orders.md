@@ -170,7 +170,7 @@ Date: Sun, 19 Feb 2017 20:48:33 GMT
 }
 ```
 
-or using our Python convenience function:
+or using our Python [convenience function](https://github.com/in10t/docs/wiki/Services):
 
 ```
 from callBot import callBot
