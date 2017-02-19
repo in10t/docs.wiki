@@ -31,7 +31,7 @@ $ curl -i http://in10t.org/setup -X POST -d '{"code":"1234", "account":"foo", "c
 
 response:
 
-`{ "access_token": "xyzabcdefg", 
+`{ "access_token": "your_token", 
   "status": "ok" } `
 
 Make note of your access token, you will use this alongside your account name for services calls
