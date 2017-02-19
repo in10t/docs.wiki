@@ -158,11 +158,6 @@ We can now ask about our orders:
 
 ```
 curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" 
-HTTP/1.0 201 CREATED
-Content-Type: application/json
-Content-Length: 78
-Server: Werkzeug/0.11.11 Python/3.5.2
-Date: Sun, 19 Feb 2017 20:48:33 GMT
 
 {
   "response": "Sure thing, happy to check on that", 
