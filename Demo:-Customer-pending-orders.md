@@ -235,17 +235,17 @@ Let's add to our intent_orders structure, additional intents to handle common qu
 {"intents": [
         {"tag": "check_orders",
          "patterns": [
-		"What's the status of my order",
+                "What's the status of my order",
                 "Want to check on my orders",
-		"Can I get an update on my orders"
+                "Can I get an update on my orders"
 	 ],
          "responses": [
             {"order": 0,
              "condition": "True",
              "replies": [
-		"Sure thing, happy to check on that",
-		"Let me look into that for you right now",
-		"Happy to help you with that"
+                "Sure thing, happy to check on that",
+                "Let me look into that for you right now",
+                "Happy to help you with that"
 		]
             }
          ]
@@ -253,9 +253,9 @@ Let's add to our intent_orders structure, additional intents to handle common qu
 
         {"tag": "check_hours",
          "patterns": [
-		"When are you open",
+                "When are you open",
                 "What are your hours",
-		"What times can I come there"
+                "What times can I come there"
 	 ],
          "responses": [
             {"order": 0,
@@ -268,9 +268,9 @@ Let's add to our intent_orders structure, additional intents to handle common qu
         },
         {"tag": "check_payment",
          "patterns": [
-		"Do you accept credit cards",
+                "Do you accept credit cards", 
                 "Can I use my card to pay",
-		"Are credit or debit cards acceptable"
+                "Are credit or debit cards acceptable"
 	 ],
          "responses": [
             {"order": 0,
