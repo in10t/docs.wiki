@@ -2,6 +2,27 @@
 # Services
 
 in10t services end-points
+
+We'll use a simple Python convenience function to encapsulate our services.
+
+**callBot.py**
+```
+import requests, json
+
+URL = 'http://in10t.org/call'
+# insert your credentials here
+ACCESS_TOKEN = 'your_token'
+ACCOUNT = 'foo'
+# specify the persona
+PERSONA = 'frst'
+
+def callBot(msg, userID):
+    payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID,  "msg":msg}
+    headers = {'content-type': 'application/json'}
+    response = requests.post(URL, data=json.dumps(payload), headers=headers)
+    return response.json()
+```
+
 ___
 
 ### /Register
@@ -43,6 +64,13 @@ ___
 
 ### /Call
 Call the persona for a response
+
+```
+from callBot import callBot
+callBot("Hi", '1234')
+```
+
+or
 
 ```
  $ curl -i http://in10t.org/call -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' -H "Content-Type: application/json"
