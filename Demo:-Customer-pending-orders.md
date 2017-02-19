@@ -8,7 +8,9 @@ The conversational patterns in this example will show:
 * intent chaining
 * external service calls
 
-### Step 1
+### Step 1 Create a new persona
+
+(note: use your access_token and account name)
 ```
-curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"Demo"}' http://in10t.org/create
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo"}' http://in10t.org/create
 ```
