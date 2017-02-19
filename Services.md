@@ -7,7 +7,7 @@ ___
 ### /Register
 Register with in10t using your cell #
 ```
-$ curl -i -H "Content-Type: application/json" -X POST -d '{"cellnum":"1115559999"}' http://in10t.org/register
+$ curl -i http://in10t.org/register -X POST -d '{"cellnum":"1115559999"}' -H "Content-Type: application/json"
 ```
 
 response:
@@ -19,7 +19,7 @@ ___
 ### /Setup
 Setup your account
 ```
-$ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' http://in10t.org/setup
+$ curl -i http://in10t.org/setup-X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' -H "Content-Type: application/json" 
 ```
 
 response:
@@ -32,7 +32,7 @@ ___
 ### /Create
 Create a persona in your account
 ```
-$ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' http://in10t.org/create
+$ curl -i http://in10t.org/create -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json"
 ```
 
 response:
@@ -45,7 +45,7 @@ ___
 Call the persona for a response
 
 ```
- $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
+ $ curl -i http://in10t.org/call -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' -H "Content-Type: application/json"
 ```
 
 response:
@@ -59,7 +59,7 @@ ___
 ### /Dowload
 Download an intent file from your account/persona
 ```
-curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"intents_foo.json"}' http://0.0.0.0:5000/download > intents_foo.json
+curl -i http://in10t.org/download-X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"intents_foo.json"}' -H "Content-Type: application/json" > intents_foo.json
 ```
 
 response:
@@ -71,7 +71,7 @@ ___
 ### /Dowload (list)
 List files for your account/persona
 ```
-curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"?"}' http://0.0.0.0:5000/download > intents_foo.json
+curl -i http://in10t.org/download-X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"?"}' -H "Content-Type: application/json" > intents_foo.json
 ```
 
 response:
@@ -84,7 +84,7 @@ ___
 Upload an intent file to your account/persona
 (the -F params are for a multi-part form post with file)
 ```
-curl -i -X POST -F name=intents_foo.json -F access_token="your_token" -F account=foo -F persona=first -F files=@intents_foo.json http://0.0.0.0:5000/upload
+curl -i http://in10t.org/upload -X POST -F name=intents_foo.json -F access_token="your_token" -F account=foo -F persona=first -F files=@intents_foo.json 
 ```
 
 response:
