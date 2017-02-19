@@ -86,6 +86,7 @@ We want to create a new intents file with its own structure to handle the custom
 
 Let's start with a simple reply to typical conversational patterns for checking on an order.
 
+**intents_orders.json**
 ```
 {"intents": [
         {"tag": "check_orders",
@@ -111,7 +112,7 @@ Let's start with a simple reply to typical conversational patterns for checking 
 
 We use the /upload endpoint to upload this to our account/persona. Notice the slightly different parameter structure as this is a multi-part POST with a file.
 ```
-curl -i -X POST -F name=intents_foo.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json http://in10t.org/upload
+curl -i -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json http://in10t.org/upload
 ```
 
 `{
@@ -194,3 +195,41 @@ Date: Sun, 19 Feb 2017 18:16:36 GMT
 }
 
 ```
+
+Something important happened while our new user on-ramped, the system gather a new piece of information: their name.
+We can see this information in a file located in the /data subdirectory, as follows:
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo", "file":"?"}' http://in10t.org/download
+```
+
+`{
+  "files": [
+    "onramp.json", 
+    "intents_orders.json", 
+    "intents_questions.json", 
+    "intents.json", 
+    "data/user_1234.json"
+  ]
+}`
+
+The data file is a JSON structure containing **element** names and date/value tuples, within each **namespace**. In this case the namespace is 'user', the elements are 'name' and 'first_name' (derived). In this way we capture longitudinal data within an unlimited number of namespaces and elements.
+
+'{
+    "first_name": [
+        {
+            "date": "02/19/2017",
+            "value": "Jim"
+        }
+    ],
+    "name": [
+        {
+            "date": "02/19/2017",
+            "value": "Jim Bean"
+        }
+    ]
+}'
+
+Because you can upload/download these data files (same as with intent files) you have programmatic control of both the intents and the contextual data associated with them.
+
+
