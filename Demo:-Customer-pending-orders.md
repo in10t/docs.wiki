@@ -26,7 +26,7 @@ curl -i http://in10t.org/create -X POST -d '{"persona":"Demo", "access_token":"y
 It's useful to see the list of default intents files from our persona create step above. To do this we use the /download endpoint with a "file":"?" parameter.
 
 ```
-curl -i -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" http://in10t.org/download
+curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 ```
 we can now see a list of files created for the new persona:
 `{
@@ -43,7 +43,7 @@ we can now see a list of files created for the new persona:
 
 You can download any of these files with the /download endpoint
 ```
-curl -i -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo", "file":"onramp.json"}' -H "Content-Type: application/json" http://in10t.org/download > onramp.json
+curl -i http://in10t.org/download -X POST -d '{"file":"onramp.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > onramp.json
 ```
 
 After removing the response header info we have our onramp structure for this persona. The on-ramp structure provides a set of steps for the pattern 'take my basic information', which is called by the system with each new user.
@@ -77,7 +77,7 @@ For now, let's assume that the on-ramp asks for the user's first/last name, this
 
 You can download the default intents structure as follows:
 ```
-curl -i -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo", "file":"intents.json"}' -H "Content-Type: application/json" http://in10t.org/download > intents.json
+curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > intents.json
 ```
 
 We want to create a new intents file with its own structure to handle the customer checking on pending orders. Simply create a new file called 'intents_orders.json' on your system, we will upload it once it's ready.
@@ -112,7 +112,7 @@ Let's start with a simple reply to typical conversational patterns for checking 
 
 We use the /upload endpoint to upload this to our account/persona. Notice the slightly different parameter structure as this is a multi-part POST with a file.
 ```
-curl -i -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json http://in10t.org/upload
+curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json
 ```
 
 `{
@@ -124,7 +124,7 @@ Notice the status **updating synapses**, the system will rebuild the neural-netw
 Our new file is now on our list:
 
 ```
-curl -i -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo", "file":"?"}' -H "Content-Type: application/json" http://in10t.org/download
+curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 ```
 
 `{
@@ -139,7 +139,7 @@ curl -i -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"De
 So now we can call the bot with a new userID, this would be an ID from your system, perhaps a cell #, an account # or some other unique value:
 
 ```
-curl -i -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234",  "msg":"hello"}' -H "Content-Type: application/json" http://in10t.org/call
+curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json"
 
 HTTP/1.0 201 CREATED
 Content-Type: application/json
@@ -156,13 +156,13 @@ Date: Sun, 19 Feb 2017 18:04:03 GMT
 Notice that the default on-ramp is insisting on acquiring the user's full name, so let's provide that.
 
 ```
-curl -i -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234",  "msg":"Jim Bean"}' -H "Content-Type: application/json" http://in10t.org/call
+curl -i http://in10t.org/call -X POST -d '{"msg":"Jim Bean", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json"
 ```
 
 We can now ask about our orders:
 
 ```
-curl -i -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"foo", "userID":"1234", "msg":"Checking status of my order?"}' -H "Content-Type: application/json" http://in10t.org/call
+curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json" 
 HTTP/1.0 201 CREATED
 Content-Type: application/json
 Content-Length: 78
@@ -178,12 +178,7 @@ Date: Sun, 19 Feb 2017 20:48:33 GMT
 You can add a debug parameter to see more information about intent processing. The **probability** of the sentence "What's up with my order?" for the new intent and the **condition** for its response are displayed in the debug list.
 
 ```
-curl -i -X POST -d '{"access_token":"4417ace428", "account":"MyAccount", "persona":"one", "userID":"1234", "msg":"What'\''s up with my order?", "debug":""}' -H "Content-Type: application/json" http://in10t.org/call
-HTTP/1.0 201 CREATED
-Content-Type: application/json
-Content-Length: 171
-Server: Werkzeug/0.11.11 Python/3.5.2
-Date: Sun, 19 Feb 2017 18:16:36 GMT
+curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234", "debug":""}' -H "Content-Type: application/json"
 
 {
   "debug": [
@@ -200,7 +195,7 @@ Something important happened while our new user on-ramped, the system gather a n
 We can see this information in a file located in the /data subdirectory, as follows:
 
 ```
-curl -i -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"Demo", "file":"?"}' -H "Content-Type: application/json" http://in10t.org/download
+curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 ```
 
 `{
