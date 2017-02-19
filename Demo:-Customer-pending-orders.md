@@ -85,7 +85,7 @@ We want to create a new intents file with its own structure to handle the custom
 
 ### Step 3 Create a new intent file to converse about orders
 
-Let's start with a simple reply to typical conversational patterns for checking on an order.
+Let's start with a simple reply to typical conversational pattern for checking on an order. We'll expand on this later.
 
 **intents_orders.json**
 ```
@@ -142,12 +142,6 @@ So now we can call the bot with a new userID, this would be an ID from your syst
 ```
 curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 
-HTTP/1.0 201 CREATED
-Content-Type: application/json
-Content-Length: 73
-Server: Werkzeug/0.11.11 Python/3.5.2
-Date: Sun, 19 Feb 2017 18:04:03 GMT
-
 {
   "response": "What is your full name?", 
   "response_type": 0
@@ -174,6 +168,13 @@ Date: Sun, 19 Feb 2017 20:48:33 GMT
   "response": "Sure thing, happy to check on that", 
   "response_type": 0
 }
+```
+
+or using our Python convenience function:
+
+```
+from callBot import callBot
+callBot("Hi", '1234')
 ```
 
 You can add a debug parameter to see more information about intent processing. The **probability** of the sentence "What's up with my order?" for the new intent and the **condition** for its response are displayed in the debug list.
