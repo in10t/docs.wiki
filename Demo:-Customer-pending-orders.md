@@ -80,4 +80,29 @@ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_to
 
 We want to create a new intents file with its own structure to handle the customer checking on pending orders. Simply create a new file called 'intents_orders.json' on your system, we will upload it once it's ready.
 
+### Step 3 Create a new intent file to converse about orders
 
+Let's start with a simple reply to typical conversational patterns for checking on an order.
+
+```
+{"intents": [
+        {"tag": "check_orders",
+         "patterns": [
+		"What's the status of my order",
+                "Want to check on my orders",
+		"Can I get an update on my orders"
+	 ],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "replies": [
+		"Sure thing",
+		"Let me look into that for you",
+		"Happy to help"
+		]
+            }
+         ]
+        }
+    ]
+}
+```
