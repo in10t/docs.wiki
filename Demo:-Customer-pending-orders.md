@@ -211,8 +211,7 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
 
 The data file is a JSON structure containing **element** names and date/value tuples, within each **namespace**. In this case the namespace is 'user', the elements are 'name' and 'first_name' (derived). In this way we capture longitudinal data within an unlimited number of namespaces and elements.
 
-```
-{
+```{
     "first_name": [
         {
             "date": "02/19/2017",
@@ -226,7 +225,6 @@ The data file is a JSON structure containing **element** names and date/value tu
         }
     ]
 }
-
 ```
 
 Because you can upload/download these data files (same as with intent files) you have programmatic control of both the intents and the contextual data associated with them.
