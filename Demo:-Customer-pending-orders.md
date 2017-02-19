@@ -175,7 +175,7 @@ callBot("Hi", "Checking status of my order?")
 You can add a debug parameter to see more information about intent processing. The **probability** of the sentence "What's up with my order?" for the new intent and the **condition** for its response are displayed in the debug list.
 
 ```
-curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "debug":"", "access_token":"your_token", "account":"foo", "persona":"Demo", "userID":"1234"}' -H "Content-Type: application/json"
+callBot("Hi", "Checking status of my order?", debug=True)
 
 {
   "debug": [
