@@ -13,7 +13,7 @@ ___
 ### Step 1: Register using your cell # 
 (note: insert your cell # instead of '1115559999')
 ```
-$ curl -i -H "Content-Type: application/json" -X POST -d '{"cellnum":"1115559999"}' http://in10t.org/register
+$ curl -i http://in10t.org/register -X POST -d '{"cellnum":"1115559999"}' -H "Content-Type: application/json" 
 ```
 
 response:
@@ -26,7 +26,7 @@ ___
 (note: insert your account name instead of 'foo' and use code sent in prior step )
 
 ```
-$ curl -i -H "Content-Type: application/json" -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' http://in10t.org/setup
+$ curl -i http://in10t.org/setup -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' -H "Content-Type: application/json"
 ```
 
 response:
@@ -41,7 +41,7 @@ ___
 ### Step 3: Create your first bot persona 
 (note: insert your access token in the payload)
 ```
-$ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' http://in10t.org/create
+$ curl -i http://in10t.org/create -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json"
 ```
 
 response:
@@ -55,7 +55,7 @@ ___
 ### Step 4: Call your bot for the first time
 
 ```
- $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' http://in10t.org/call
+ $ curl -i http://in10t.org/call -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"hello"}' -H "Content-Type: application/json"
 ```
 
 response: (the default persona asks for the caller's name and then remembers it)
@@ -64,7 +64,7 @@ response: (the default persona asks for the caller's name and then remembers it)
   "response_type": 0}`
 
 ```
- $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Jim Bean"}' http://in10t.org/call
+ $ curl -i http://in10t.org/call -H -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Jim Bean"}' "Content-Type: application/json" 
 ```
 
 response:
@@ -73,7 +73,7 @@ response:
   "response_type": 0 }`
 
 ```
- $ curl -i -H "Content-Type: application/json" -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Hello"}' http://in10t.org/call
+ $ curl -i http://in10t.org/call -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"Hello"}' -H "Content-Type: application/json"
 ```
 
 response:
