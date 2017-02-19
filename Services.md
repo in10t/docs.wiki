@@ -53,6 +53,7 @@ response:
 `{"response": "Hello Jim, thanks for checking in", 
   "response_type": 0}`
 
+use '\'' to embed single quotes into the sentence, eg. "msg":"What\''s up?"
 ___
 
 ### /Dowload
