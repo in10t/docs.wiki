@@ -43,7 +43,7 @@ def message():
     message = twilio.twiml.Response()
 
     # call our in10t framework, use the cell # as userID
-    response, response_type = bots.callBot(message, msg_from)
+    response, response_type, debug = bots.callBot(message, msg_from)
 
     # send back response
     client.messages.create(to=msg_from, from_= account_num, body=response)
