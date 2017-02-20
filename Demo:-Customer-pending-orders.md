@@ -474,7 +474,7 @@ callBot("can I check on my order?", '1234', debug=True)
 }
 ```
 
-As our last step we'll add another stateful conversational intent.
+As our next step we'll add another stateful conversational intent.
 
 ***
 
