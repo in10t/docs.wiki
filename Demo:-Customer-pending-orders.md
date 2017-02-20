@@ -136,6 +136,8 @@ curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_to
 
 Notice the status **updating synapses**, the system will rebuild the neural-network for intent classification given any new intent patterns.
 
+Remember you can setup upload to happen automatically with any file-change in your working directory, see details in [services: upload](https://github.com/in10t/docs/wiki/Services).
+
 Our new file is now on our list:
 
 ```
