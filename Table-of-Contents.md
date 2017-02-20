@@ -9,4 +9,4 @@
 
 ### [Services](https://github.com/in10t/docs/wiki/Services)
 
-### [Demo: Customer Pending Orders](https://github.com/in10t/docs/wiki/Demo:-Help-customers-with-pending-orders)
+### [Demos: Learn by Example](https://github.com/in10t/docs/wiki/Demos)
