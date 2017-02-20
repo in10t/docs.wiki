@@ -534,4 +534,4 @@ Notice the ""We know you have a pending question from [date(last(#user.question)
 
 Here's an example of new user on-ramp, using iPython notebook and our convenience function.
 
-<img src="http://in10t.org/images/DemoOnramp.png" width="500">
+<img src="http://in10t.org/images/DemoOnramp.png" width="750">
