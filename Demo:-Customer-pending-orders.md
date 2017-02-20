@@ -481,4 +481,4 @@ As our last step we'll add another stateful conversational intent.
 
 ***
 
-### Step 6 Call external service from within intent
+### Step 6 Add a stateful intent
