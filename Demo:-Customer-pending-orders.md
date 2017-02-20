@@ -9,6 +9,8 @@ The conversational patterns in this example will show:
 * intent chaining
 * external service calls
 
+***
+
 ### Step 1 Create a new persona
 
 (note: use your access_token and account name)
@@ -20,6 +22,8 @@ curl -i http://in10t.org/create -X POST -d '{"persona":"Demo", "access_token":"y
   "status": "persona successfully created"
 }
 `
+
+***
 
 ### Step 2 Download intents files
 
@@ -39,11 +43,13 @@ we can now see a list of files created for the new persona:
 }
 `
 * onramp.json
-* * intents (if any) needed to onramp a new users conversing with this persona
+intents (if any) needed to onramp a new users conversing with this persona
+
 * intents.json
-* * default conversational intents for a new persona
+default conversational intents for a new persona
+
 * intents_questions.json
-* * default conversational questions
+default conversational questions
 
 You can download any of these files with the **/download** endpoint
 ```
@@ -85,6 +91,8 @@ curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_to
 ```
 
 We want to create a new intents file with its own structure to handle the customer checking on pending orders. Simply create a new file called 'intents_orders.json' on your system, we will upload it once it's ready.
+
+***
 
 ### Step 3 Create a new intent file to converse about orders
 
@@ -228,6 +236,8 @@ The data file is a JSON structure containing **element** names and date/value tu
 ```
 
 Because you can upload/download these data files (same as with intent files) you have programmatic control of both the intents and the contextual data associated with them.
+
+***
 
 ### Step 4 add a few stateless intents for common questions
 
