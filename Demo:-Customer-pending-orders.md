@@ -479,3 +479,54 @@ As our next step we'll add another stateful conversational intent.
 ***
 
 ### Step 6 Add a stateful intent
+
+We'll add to our intents_orders structure with a way of handling an open question related to an order. If the user indicates s/he has a question we'll prompt them for it and save it. If an open question already exists we'll acknowledge that with context.
+
+```
+        {"tag": "ask_question",
+         "patterns": [
+		"I have a question about my order",
+                "Can somebody answer a question for me",
+		"I'm wondering if something is possible",
+                "Would like to speak with someone about this"
+	 ],
+         "responses": [
+            {"order": 10,
+             "condition": "element_in('question', 'user')",
+             "replies": [ "We know you have a pending question from [date(last(#user.question))] and are on it",
+                          "We are still working on the question you asked on [date(last(#user.question))]" ]
+            },
+            {"order": 50,
+             "condition": "True",
+             "asks": [
+		"Please tell us about your question in one sentence and we'll get back to you shortly",
+                "What's your question? We will get back to you promptly",
+                "Tell us your question, we'll be sure to get an answer soon"
+		     ],
+             "variable": "user_question",
+             "type": "text"
+            },
+            {"order": 100,
+             "condition": "element_in('user_question', 'session')",
+             "replies": [ "Thank you", "We'll get an answer for you soon", "Thanks, someone will get back to you" ],
+             "actions": [ "element_set('user', 'question', @session.user_question)" ]            }
+         ]
+        },
+```
+
+After we upload this change we can converse about pending order questions.
+
+```
+$ python
+>>> from callBot import callBot
+>>> callBot("Hi", "1234")
+{'response': 'Greetings Jim Bean', 'response_type': 0}
+>>> callBot("I have some questions about my order", "1234")
+{'response': "We know you have a pending question from 02/19/2017 and are on it, Tell us your question, we'll be sure to get an answer soon", 'response_type': 0}
+>>> callBot("yes wondering if I can pick it up a week later, please contact me if that's not ok, thanks", "1234")
+{'response': 'Thanks, someone will get back to you', 'response_type': 0}
+>>> 
+```
+
+Notice the ""We know you have a pending question from [date(last(#user.question))] and are on it" transformed to show the date of the last in the time-series of user.question. In this way you can reference any value or date for a data element over time.
+
