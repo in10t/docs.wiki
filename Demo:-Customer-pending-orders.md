@@ -358,10 +358,7 @@ def echo_session():
             order = ([i for i in customer_orders if i['userID'] == request.json['userID']])
             if order:
                 # we add our order info to the session
-                if 'order' in session:
-                    session['order'].append({'date': today, 'value': order[0]['order']})
-                else:
-                    session['order'] = {'date': today, 'value': order[0]['order']}
+                session['order'] = {'date': today, 'value': order[0]['order']}
 
         return jsonify({'session': session}), 201
 
@@ -401,6 +398,8 @@ Notice what's returned is _an extension of the session dictionary_ passed to the
 
 We are now ready to make the external call from our intent.
 
+***
+
 ### Step 6 Call external service from within intent
 
 Let's enhance our 'check_orders' intent to check for orders and respond accordingly:
@@ -439,5 +438,39 @@ Let's enhance our 'check_orders' intent to check for orders and respond accordin
             }
          ]
         },
+```
+
+Notice the syntax error in the call_external()? we're doing this on purpose to show debugging.
+
+```
+callBot("can I check on my order?", '1234', debug=True)
+{
+  "debug": [
+    "intent: ('check_orders', 0.99556506930026634)", 
+    "0: condition: True", 
+    "Error in action: call_external(url='http://gk.pythonanywhere.com/call', data={'userID':self.userID}))", 
+    "Error: invalid syntax (<unknown>, line 1)", 
+    "10: condition: element_in('order','session')", 
+    "20: condition: not element_in('order','session')"
+  ], 
+  "response": "There are no pending orders", 
+  "response_type": 0
+}
+```
+After removing the extra ) parenthesis in call_external we can see the intent response:
+
+```
+callBot("can I check on my order?", '1234', debug=True)
+{
+  "debug": [
+    "intent: ('check_orders', 0.99556506930026634)", 
+    "0: condition: True", 
+    "0: actions response: call_external(url='http://gk.pythonanywhere.com/call', data={'userID':self.userID})", 
+    "10: condition: element_in('order','session')", 
+    "20: condition: not element_in('order','session')"
+  ], 
+  "response": "The pending order is 2 widgets Acme Corp, pickup:03/02/2017", 
+  "response_type": 0
+}
 ```
 
