@@ -122,5 +122,16 @@ response:
 
 `(the file contents)`
 
+If you want changed files in your directory to automatically be uploaded use this bash script:
+
+```
+#!/bin/bash
+inotifywait -m ./*.json -r -e close_write,create,delete |
+    while read path action file; do
+        echo "$path changed via '$action'"
+        curl -i -X POST -F name=$path -F access_token="your_token" -F account=MyAccount -F persona=Demo -F files=@$path http://in10t.org/upload
+    done
+```
+
 ___
 
