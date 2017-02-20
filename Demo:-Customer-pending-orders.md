@@ -317,7 +317,7 @@ callBot("can I use my Mastercard?", '1234')
 
 ***
 
-### Step 5 Use external call to get order information
+### Step 5 Prepare external web-service to get order information
 
 Returning now to our 'check_orders' intent, it needs to lookup order information in _your_ system, this means it needs to make a web-service call to find out if the customer has a pending order.
 
@@ -397,7 +397,47 @@ curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session
 }
 
 ```
-Notice what's returned is an extension of the session dictionary passed to the service. This is important because the in10t framework will pass the actual session dictionary that exists at the time of the intent.
+Notice what's returned is _an extension of the session dictionary_ passed to the service. This is important because the in10t framework will pass the actual session dictionary that exists at the time of the intent and then the returned session information can be reasoned upon.
 
 We are now ready to make the external call from our intent.
+
+### Step 6 Call external service from within intent
+
+Let's enhance our 'check_orders' intent to check for orders and respond accordingly:
+
+**intents_orders.json**
+```
+        {"tag": "check_orders",
+         "patterns": [
+		"What's the status of my order",
+                "Want to check on my orders",
+		"Can I get an update on my orders"
+	 ],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "note": "make external call to load order info into session",
+             "actions": [
+		"call_external(url='http://gk.pythonanywhere.com/call', data={'userID':self.userID}))"
+		]
+            },
+            {"order": 10,
+             "condition": "element_in('order','session')",
+             "note": "if order element is in session then we have pending order",
+             "replies": [
+		"The pending order is @session.order"
+		]
+            },
+            {"order": 20,
+             "condition": "not element_in('order','session')",
+             "note": "if order element is not in session then we don't have a pending order",
+             "replies": [
+		"There are no pending orders",
+                "No pending orders at this time",
+                "We have no orders for you that are pending"
+		]
+            }
+         ]
+        },
+```
 
