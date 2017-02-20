@@ -132,7 +132,7 @@ inotifywait -m ./*.json -qre close_write,create,delete |
         curl -i -X POST -F name=$path -F access_token="your_token" -F account=MyAccount -F persona=Demo -F files=@$path http://in10t.org/upload
     done
 
-
+$ chmod u+x x.sh
 $ ./x.sh
 ./onramp.json changed via 'CLOSE_WRITE,CLOSE'
 HTTP/1.1 100 Continue
