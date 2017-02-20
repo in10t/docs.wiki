@@ -41,11 +41,11 @@ we can now see a list of files created for the new persona:
   "files": [
     "intents_questions.json", 
     "intents.json", 
-    "onramp.json"
+    "intents_onramp.json"
   ]
 }
 `
-* onramp.json
+* intents_onramp.json
 intents (if any) needed to onramp a new users conversing with this persona
 
 * intents.json
@@ -56,7 +56,7 @@ default conversational questions
 
 You can download any of these files with the **/download** endpoint
 ```
-curl -i http://in10t.org/download -X POST -d '{"file":"onramp.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > onramp.json
+curl -i http://in10t.org/download -X POST -d '{"file":"intents_onramp.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > intents_onramp.json
 ```
 
 After removing the response header info we have our onramp structure for this persona. The on-ramp structure provides a set of steps for the pattern 'take my basic information', which is called by the system with each new user.
@@ -147,7 +147,7 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
     "intents_questions.json", 
     "intents_orders.json", 
     "intents.json", 
-    "onramp.json"
+    "intents_onramp.json"
   ]
 }`
 
@@ -211,7 +211,7 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
 
 `{
   "files": [
-    "onramp.json", 
+    "intents_onramp.json", 
     "intents_orders.json", 
     "intents_questions.json", 
     "intents.json", 
