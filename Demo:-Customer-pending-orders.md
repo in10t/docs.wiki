@@ -4,7 +4,7 @@
 **Step-by-step creation of a chat-bot to help customers check on pending orders.**
 
 The conversational patterns in this example will show:
-* working with intents structures
+* working with intents: stateless and stateful
 * use of contextual information in responses
 * intent chaining
 * external service calls
