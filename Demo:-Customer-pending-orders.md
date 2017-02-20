@@ -340,8 +340,8 @@ http = httplib2.Http()
 app = Flask(__name__)
 
 # a dictionary of user/order data, could have been loaded from database, file, etc.
-customer_orders = [{"userID": "1234", "order": {"order_date":"01/09/2017", "desc":"2 widgets Acme Corp", "pickup_date":"03/02/2017"} },
-                   {"userID": "5678", "order": {"order_date":"12/21/2016", "desc":"1 rivet AAA Inc.", "pickup_date":"01/09/2017"} }]
+customer_orders = [{"userID": "1234", "order": "2 widgets Acme Corp, pickup:03/02/2017"},
+                   {"userID": "5678", "order": "1 rivet AAA Inc., pickup:01/09/2017"}]
 @app.route('/')
 def hello_world():
     return 'Hello World (from Flask!)'
@@ -387,17 +387,14 @@ curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session
   "session": {
     "order": {
       "date": "02/20/2017", 
-      "order": {
-        "desc": "2 widgets Acme Corp", 
-        "order_date": "01/09/2017", 
-        "pickup_date": "03/02/2017"
-      }
+      "value": "2 widgets Acme Corp, pickup:03/02/2017"
     }
   }
 }
 
+
 ```
-Notice what's returned is _an extension of the session dictionary_ passed to the service. This is important because the in10t framework will pass the actual session dictionary that exists at the time of the intent and then the returned session information can be reasoned upon.
+Notice what's returned is _an extension of the session dictionary_ passed to the service, a date/value pair for the element 'order'. This is important because the in10t framework will pass the actual session dictionary that exists at the time of the intent and then the returned session information can be reasoned upon.
 
 We are now ready to make the external call from our intent.
 
