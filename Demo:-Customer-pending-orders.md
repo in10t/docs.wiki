@@ -358,12 +358,26 @@ def echo_session():
     if not request.json or not 'session' in request.json:
         abort(400)
 
-
 @app.errorhandler(404)
 def not_found(error):
     return make_response(jsonify({'error': 'Not found'}), 404)
 
 if __name__ == '__main__':
     app.run(debug=True)
+
+```
+
+You can ping this service to make sure it works, be sure to use user prefix to pythonanywhere in the url
+
+```
+curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
+
+{
+  "order": {
+    "desc": "2 widgets Acme Corp", 
+    "order_date": "01/09/2017", 
+    "pickup_date": "03/02/2017"
+  }
+}
 
 ```
