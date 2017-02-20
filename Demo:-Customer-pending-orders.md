@@ -535,3 +535,7 @@ Notice the ""We know you have a pending question from [date(last(#user.question)
 Here's an example of new user on-ramp, using iPython notebook and our convenience function.
 
 <img src="http://in10t.org/images/NewUserOnramp.png" width="600">
+
+Notice the 'response_type' of 1 when a predictive classification of the intent was necessary, whereas of 0 in cases where a pattern matched.
+
+
