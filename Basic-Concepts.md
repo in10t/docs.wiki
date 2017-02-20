@@ -37,6 +37,8 @@ Each intent established multiple 'patterns' and one or more 'responses'.
 
 The *intent* is the key construct in the in10t framework. It is the central element of conversation. A conversation will span multiple intents seamlessly.
 
+An intent can be stateless or _stateful_. A stateful intent is one that responds based on information about the user and the conversational context with that user.
+
 ___
 
 **Pattern**
