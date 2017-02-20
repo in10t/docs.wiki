@@ -331,6 +331,7 @@ You can setup a web-service anyway you like, in this demo we'll use pythonanywhe
 #!flask/bin/python
 from flask import Flask, jsonify, abort, make_response, request
 import httplib2
+from datetime import datetime
 http = httplib2.Http()
 
 app = Flask(__name__)
@@ -344,19 +345,29 @@ def hello_world():
 
 @app.route('/call', methods=['POST'])
 def echo_session():
+    d = datetime.now()
+    today = d.strftime("%m/%d/%Y")
 
     # curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
     # return pending order info
-    if request.json and 'userID' in request.json:
+    if request.json and 'userID' in request.json and 'session' in request.json:
+        # in10t framework will pass the session
+        session = request.json['session']
+
         if request.json['userID'] in [i['userID'] for i in customer_orders]:
             order = ([i for i in customer_orders if i['userID'] == request.json['userID']])
             if order:
-                return jsonify({'order': order[0]['order']}), 201
+                # we add our order info to the session
+                if 'order' in session:
+                    session['order'].append({'date': today, 'order': order[0]['order']})
+                else:
+                    session['order'] = {'date': today, 'order': order[0]['order']}
 
-        return jsonify({'order': "no orders pending"}), 201
+        return jsonify({'session': session}), 201
 
     if not request.json or not 'session' in request.json:
         abort(400)
+
 
 @app.errorhandler(404)
 def not_found(error):
@@ -373,11 +384,20 @@ You can ping this service to make sure it works, be sure to use user prefix to p
 curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
 
 {
-  "order": {
-    "desc": "2 widgets Acme Corp", 
-    "order_date": "01/09/2017", 
-    "pickup_date": "03/02/2017"
+  "session": {
+    "order": {
+      "date": "02/20/2017", 
+      "order": {
+        "desc": "2 widgets Acme Corp", 
+        "order_date": "01/09/2017", 
+        "pickup_date": "03/02/2017"
+      }
+    }
   }
 }
 
 ```
+Notice what's returned is an extension of the session dictionary passed to the service. This is important because the in10t framework will pass the actual session dictionary that exists at the time of the intent.
+
+We are now ready to make the external call from our intent.
+
