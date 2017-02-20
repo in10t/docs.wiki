@@ -359,9 +359,9 @@ def echo_session():
             if order:
                 # we add our order info to the session
                 if 'order' in session:
-                    session['order'].append({'date': today, 'order': order[0]['order']})
+                    session['order'].append({'date': today, 'value': order[0]['order']})
                 else:
-                    session['order'] = {'date': today, 'order': order[0]['order']}
+                    session['order'] = {'date': today, 'value': order[0]['order']}
 
         return jsonify({'session': session}), 201
 
