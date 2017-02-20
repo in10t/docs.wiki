@@ -3,11 +3,14 @@
 
 **Step-by-step creation of a chat-bot to help customers check on pending orders.**
 
+Estimated time to complete: 30mins
+
 The conversational patterns in this example will show:
 * working with intents: stateless and stateful
 * use of contextual information in responses
 * intent chaining
 * external service calls
+* debugging intents
 
 ***
 
@@ -474,3 +477,8 @@ callBot("can I check on my order?", '1234', debug=True)
 }
 ```
 
+As our last step we'll add another stateful conversational intent.
+
+***
+
+### Step 6 Call external service from within intent
