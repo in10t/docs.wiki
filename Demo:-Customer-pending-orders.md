@@ -38,9 +38,12 @@ we can now see a list of files created for the new persona:
   ]
 }
 `
-* onramp.json - intents (if any) needed to onramp a new users conversing with this persona
-* intents.json - default conversational intents for a new persona
-* intents_questions.json - default conversational questions
+* onramp.json
+* * intents (if any) needed to onramp a new users conversing with this persona
+* intents.json
+* * default conversational intents for a new persona
+* intents_questions.json
+* * default conversational questions
 
 You can download any of these files with the **/download** endpoint
 ```
