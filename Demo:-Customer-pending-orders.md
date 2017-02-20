@@ -313,6 +313,7 @@ callBot("can I use my Mastercard?", '1234')
   "response": "We accept Mastercard and VISA credit cards",
   "response_type": 1
 }
+```
 
 ***
 
@@ -322,4 +323,47 @@ Returning now to our 'check_orders' intent, it needs to lookup order information
 
 You can setup a web-service anyway you like, in this demo we'll use pythonanywhere, get your own account for free and try it out. Create a **Flask web-app** and insert the web-service call as follows:
 
+**flask_app.py**
 
+```
+# Bot helper functions as external services calls
+
+#!flask/bin/python
+from flask import Flask, jsonify, abort, make_response, request
+import httplib2
+http = httplib2.Http()
+
+app = Flask(__name__)
+
+# a dictionary of user/order data, could have been loaded from database, file, etc.
+customer_orders = [{"userID": "1234", "order": {"order_date":"01/09/2017", "desc":"2 widgets Acme Corp", "pickup_date":"03/02/2017"} },
+                   {"userID": "5678", "order": {"order_date":"12/21/2016", "desc":"1 rivet AAA Inc.", "pickup_date":"01/09/2017"} }]
+@app.route('/')
+def hello_world():
+    return 'Hello World (from Flask!)'
+
+@app.route('/call', methods=['POST'])
+def echo_session():
+
+    # curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
+    # return pending order info
+    if request.json and 'userID' in request.json:
+        if request.json['userID'] in [i['userID'] for i in customer_orders]:
+            order = ([i for i in customer_orders if i['userID'] == request.json['userID']])
+            if order:
+                return jsonify({'order': order[0]['order']}), 201
+
+        return jsonify({'order': "no orders pending"}), 201
+
+    if not request.json or not 'session' in request.json:
+        abort(400)
+
+
+@app.errorhandler(404)
+def not_found(error):
+    return make_response(jsonify({'error': 'Not found'}), 404)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+```
