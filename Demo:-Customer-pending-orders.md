@@ -353,7 +353,7 @@ def echo_session():
     d = datetime.now()
     today = d.strftime("%m/%d/%Y")
 
-    # curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
+    # curl -i http://...pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
     # return pending order info
     if request.json and 'userID' in request.json and 'session' in request.json:
         # in10t framework will pass the session
@@ -383,7 +383,7 @@ if __name__ == '__main__':
 You can ping this service to make sure it works, be sure to use user prefix to pythonanywhere in the url
 
 ```
-curl -i http://gk.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
+curl -i http://you.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
 
 {
   "session": {
@@ -419,7 +419,7 @@ Let's enhance our 'check_orders' intent to check for orders and respond accordin
              "condition": "True",
              "note": "make external call to load order info into session",
              "actions": [
-		"call_external(url='http://gk.pythonanywhere.com/call', data={'userID':self.userID}))"
+		"call_external(url='http://you.pythonanywhere.com/call', data={'userID':self.userID}))"
 		]
             },
             {"order": 10,
@@ -450,7 +450,7 @@ callBot("can I check on my order?", '1234', debug=True)
   "debug": [
     "intent: ('check_orders', 0.99556506930026634)", 
     "0: condition: True", 
-    "Error in action: call_external(url='http://gk.pythonanywhere.com/call', data={'userID':self.userID}))", 
+    "Error in action: call_external(url='http://you.pythonanywhere.com/call', data={'userID':self.userID}))", 
     "Error: invalid syntax (<unknown>, line 1)", 
     "10: condition: element_in('order','session')", 
     "20: condition: not element_in('order','session')"
@@ -467,7 +467,7 @@ callBot("can I check on my order?", '1234', debug=True)
   "debug": [
     "intent: ('check_orders', 0.99556506930026634)", 
     "0: condition: True", 
-    "0: actions response: call_external(url='http://gk.pythonanywhere.com/call', data={'userID':self.userID})", 
+    "0: actions response: call_external(url='http://you.pythonanywhere.com/call', data={'userID':self.userID})", 
     "10: condition: element_in('order','session')", 
     "20: condition: not element_in('order','session')"
   ], 
