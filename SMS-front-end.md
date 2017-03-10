@@ -4,6 +4,7 @@
 We can front-end in10t for SMS messaging using Twilio
 
 We can create a simple wrapper for our web-services call, [from our quick-start guide](https://github.com/in10t/docs/wiki).
+###callBot.py###
 ```
 import requests, json
 
@@ -30,6 +31,7 @@ account_num = "..."
 
 from flask import Flask, request, redirect
 import twilio.twiml
+import callBot
 
 app = Flask(__name__)
 
@@ -43,7 +45,7 @@ def message():
     message = twilio.twiml.Response()
 
     # call our in10t framework, use the cell # as userID
-    response, response_type, debug = bots.callBot(message, msg_from)
+    response, response_type, debug = callBot(message, msg_from)
 
     # send back response
     client.messages.create(to=msg_from, from_= account_num, body=response)
