@@ -9,4 +9,6 @@
 
 ### [Services](https://github.com/in10t/docs/wiki/Services)
 
+### [Utilities](https://github.com/in10t/docs/wiki/Utilities)
+
 ### [Demos: Learn by Example](https://github.com/in10t/docs/wiki/Demos)
