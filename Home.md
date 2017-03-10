@@ -84,7 +84,6 @@ response:
 ___
 
 ## Here's the same call from Python
-###callBot.py###
 ```
 import requests, json
 
