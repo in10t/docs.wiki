@@ -1,3 +1,5 @@
+A Flask web-app to route messages to/from FB messenger
+
 ```
 import requests
 import json
@@ -34,17 +36,9 @@ def handle_incoming_messages():
     sender = data['entry'][0]['messaging'][0]['sender']['id']
     message = data['entry'][0]['messaging'][0]['message']['text']
 
-    # prepare API.ai request
-    req = ai.text_request()
-    req.lang = 'en'  # optional, default value equal 'en'
-    req.query = message
+    # call our in10t framework, use the cell # as userID
+    response, response_type, debug = callBot(message, msg_from)
 
-    # get response from API.ai
-    api_response = req.getresponse()
-    responsestr = api_response.read().decode('utf-8')
-    response_obj = json.loads(responsestr)
-    if 'result' in response_obj:
-        response = response_obj["result"]["fulfillment"]["speech"]
     reply(sender, response)
 
     return "ok"
