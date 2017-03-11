@@ -3,7 +3,7 @@
 
 ### [Quick Start](https://github.com/in10t/docs/wiki)
 
-### [What is this for?](https://github.com/in10t/docs/what)
+### [What is this for?](https://github.com/in10t/docs/wiki/What-is-this-for%3F)
 
 ### [Basic Concepts](https://github.com/in10t/docs/wiki/Basic-Concepts)
 
