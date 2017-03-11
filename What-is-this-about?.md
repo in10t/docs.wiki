@@ -3,6 +3,8 @@
 
 **in10t is a Cloud based service that let's you build real conversational responses.**
 
+***
+
 **Conversational Users Interfaces** (CUI) are the new paradigm shift for applications.
 
 In a CUI you converse with people and machines, the latter we will refer to as '_auto-response_', with 'chat-bot' as the somewhat sloppy colloquial term.
@@ -67,7 +69,7 @@ Some of the responses contained information specific to a question. In this way 
 The in10t framework **is extensible**: an intent can call out to your services to get additional context.
 The in10t framework **is in the Cloud**: nothing to install and maintain.
 
-Give it a try.
+[Give it a try...](https://github.com/in10t/docs/wiki)
 
 
 
