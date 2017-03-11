@@ -62,10 +62,10 @@ Some of the responses contained information specific to a question. In this way 
 
 **in10t is a framework for building conversational responses**
 
-in10t auto-response is bimodal: probabilistic (neural-network intent classification) and structured pathways (rules based). Context is captured in the conversation and accessible within an intent response (with either modality).
+**in10t auto-response is bimodal**: probabilistic (neural-network intent classification) and structured pathways (rules based). Context is captured in the conversation and accessible within an intent response (with either modality).
 
-The in10t framework is extensible: an intent can call out to your services to get additional context.
-The in10t framework is in the Cloud: nothing to install and maintain.
+The in10t framework **is extensible**: an intent can call out to your services to get additional context.
+The in10t framework **is in the Cloud**: nothing to install and maintain.
 
 Give it a try.
 
