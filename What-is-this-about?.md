@@ -18,6 +18,8 @@ Conversations are obviously not random, they are not solely a collection of stat
 * some elements of a conversation are about delivering information
 * some responses are human or human augmented
 
+***
+
 Let's look at a common conversation, between a customer and an 'expert' providing help on a service, in this case the service is island moped rentals ('IMR').
 
     customer: hello there
@@ -61,6 +63,8 @@ Notice also the question about credit cards was a deviation from the pathway. Th
 Some of the customer messages in this conversation are pieces of information needed by the moped rental service. They could have been entered using multiple-choice, date-picker, etc. (formatted entry) or free-form (entity extraction).
 
 Some of the responses contained information specific to a question. In this way useful information flows in each direction in the conversation, and much of this is a non-trivial achievement, outright impossible in many chat-bot frameworks.
+
+***
 
 **in10t is a framework for building conversational responses**
 
