@@ -24,7 +24,36 @@ Let's look at a common conversation, between a customer and an 'expert' providin
 
 Right up front we have a probabilistic intent (a greeting), which generated a simple response. Most auto-response frameworks handle this quite well. Same with the follow-on question, another probabilistic intent (a specific question). The response here is significant as it deals with the element of *context*: if the customer (name, cell #) is an existing customer then the answer is different than if they are new. This is crucial.
 
-Therefore what we have even from the very beginning of a real conversation is a *contextual* response, the context is *not*, I repeat *not* in the conversation but rather in some 'system' of record.
+Therefore what we have even from the very beginning of a real conversation is a *contextual* response, the context is **not**, again: not in the conversation but rather in some 'system' of record.
+
+Here, in a trivial example we see the failure of so-called 'end-to-end' approaches, which deal only with probabilistic sequences of words. The slightest whiff of context renders them inept.
+
+The conversation continues:
+
+    customer: no I've not been here before
+         IMR: ok thanks for visiting Island Mopen Rentals, can I ask you a couple of questions?
+
+    customer: go ahead
+         IMR: are you renting alone or with a group?
+
+    customer: we need 2 mopeds on Saturday
+         IMR: ok, what time would you be starting your rental?
+
+    customer: 10am
+         IMR: do you have experience with mopeds or motorcycles?
+
+    customer: no experience
+         IMR: ok thank you for that info
+
+What's happening here is a canonical example of a **structured conversational pathway**. There are a series of questions that need answers in order for something useful to take shape.
+
+This pattern exists in most conversations, someone needs to understand some context in order to deliver value in the dialog. Context is often the product of explicit questions and questions are often sequenced in a pathway with 'branching'.
+
+
+
+
+
+
 
 
 
