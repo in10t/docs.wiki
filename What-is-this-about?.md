@@ -12,6 +12,7 @@ Conversations are obviously not random, they are not solely a collection of stat
 * some intents of a conversation are structured
 * some entities (elements) of a conversation are about acquiring information
 * some elements of a conversation are about delivering information
+* some responses are human or human augmented
 
 Let's look at a common conversation, between a customer and an 'expert' providing help on a service, in this case the service is island moped rentals ('IMR').
 
