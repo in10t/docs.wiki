@@ -7,7 +7,7 @@ In a CUI you converse with people and machines, the latter we will refer to as '
 
 Conversations are obviously not random, they are not solely a collection of stateless transactional exchanges, like '_Alexa what's the weather tomorrow?_', and they are not entirely probabilistic sequences, as an RNN/LSTM approach might think (pun intended).
 
-**A real conversation between two people** has clear properties which a CUI needs to deliver on:
+**A real conversation between two people** has properties which a CUI needs to deliver on:
 * some parts (intents) of a conversation are probabilistic
 * some intents of a conversation are structured
 * some entities (elements) of a conversation are about acquiring information
@@ -15,11 +15,11 @@ Conversations are obviously not random, they are not solely a collection of stat
 
 Let's look at a common conversation, between a customer and an 'expert' providing help on a service, in this case the service is island moped rentals ('IMR').
 
-customer: hello there
-     IMR: Hi, how can I help you today?
+    customer: hello there
+         IMR: Hi, how can I help you today?
 
-customer: can I reserve a moped this weekend?
-     IMR: happy to help you with that, I don't believe you've rented with us before, correct?
+    customer: can I reserve a moped this weekend?
+         IMR: happy to help you with that, I don't believe you've rented with us before, correct?
 
 Right up front we have a probabilistic intent (a greeting), which generated a simple response. Most auto-response frameworks handle this quite well. Same with the follow-on question, another probabilistic intent (a specific question). The response here is significant as it deals with the element of *context*: if the customer (name, cell #) is an existing customer then the answer is different than if they are new. This is crucial.
 
