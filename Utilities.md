@@ -18,7 +18,7 @@ ACCOUNT = 'foo'
 # specify the persona
 PERSONA = 'frst'
 
-def callBot(msg, userID):
+def callBot(msg, userID, debug=False):
     if debug:
         payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID, "msg":msg, "debug":""}
     else:
