@@ -3,6 +3,8 @@
 
 ### [Quick Start](https://github.com/in10t/docs/wiki)
 
+### [Why does this matter?](https://github.com/in10t/docs/why)
+
 ### [Basic Concepts](https://github.com/in10t/docs/wiki/Basic-Concepts)
 
 ### [Anatomy of an Intent](https://github.com/in10t/docs/wiki/Anatomy-of-an-Intent)
