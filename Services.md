@@ -124,6 +124,7 @@ response:
 
 If you want changed files in your directory to automatically be uploaded use this bash script:
 
+**x.sh**
 ```
 #!/bin/bash
 inotifywait -m ./*.json -qre close_write,create,delete |
