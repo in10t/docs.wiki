@@ -9,7 +9,7 @@
 
 In a CUI you converse with people and machines, the latter we will refer to as '_auto-response_', with 'chat-bot' as the somewhat sloppy colloquial term.
 
-Conversations are obviously not random, they are not solely a collection of stateless transactional exchanges, like '_Alexa what's the weather tomorrow?_', and they are not entirely probabilistic sequences, as an RNN/LSTM approach might think (pun intended).
+Conversations are obviously not random, they are not solely a collection of stateless transactional exchanges, like '_Alexa what's the weather tomorrow?_', and they are not entirely probabilistic sequences, as an [RNN/LSTM](https://deeplearning4j.org/lstm) approach might think (pun intended).
 
 **A real conversation between two people** has properties which a CUI needs to deliver on:
 * some parts (intents) of a conversation are probabilistic
@@ -40,7 +40,10 @@ The conversation continues:
          IMR: ok thanks for visiting Island Mopen Rentals, can I ask you a couple of questions?
 
     customer: go ahead
-         IMR: are you renting alone or with a group?
+         IMR: what is your name?
+
+    customer: Jim Bean
+         IMR: Hi Jim, are you renting alone or with a group?
 
     customer: we need 2 mopeds on Saturday
          IMR: ok, what time would you be starting your rental?
@@ -49,7 +52,7 @@ The conversation continues:
          IMR: yes we accept credit cards, what time would you be starting your rental
 
     customer: 10am
-         IMR: do you have experience with mopeds or motorcycles?
+         IMR: Jim, do you have experience with mopeds or motorcycles?
 
     customer: no experience
          IMR: ok thank you for that info
@@ -62,7 +65,7 @@ Notice also the question about credit cards was a deviation from the pathway. Th
 
 Some of the customer messages in this conversation are pieces of information needed by the moped rental service. They could have been entered using multiple-choice, date-picker, etc. (formatted entry) or free-form (entity extraction).
 
-Some of the responses contained information specific to a question. In this way useful information flows in each direction in the conversation, and much of this is a non-trivial achievement, outright impossible in many chat-bot frameworks.
+Some of the responses contained information specific to a question. In this way useful information flows in each direction in the conversation, and much of this is a non-trivial achievement (if possible) in many chat-bot frameworks.
 
 ***
 
@@ -72,6 +75,7 @@ Some of the responses contained information specific to a question. In this way 
 
 The in10t framework is:
 *  **extensible**: an intent can call out to your services to get additional context
+*  **contextual**: context can be embedded within intents, responses, patterns, rules
 *  **in the Cloud**: nothing to install and maintain
 *  **re-entrant**: conversations can flow between probabilistic and structured
 *  **modular**: intents can easily be chained
