@@ -1,7 +1,7 @@
 <img src="http://in10t.org/images/in10t.png" width="250">
 # What is this about?
 
-in10t is a Cloud based services that let's you build real conversational responses.
+**in10t is a Cloud based service that let's you build real conversational responses.**
 
 **Conversational Users Interfaces** (CUI) are the new paradigm shift for applications.
 
