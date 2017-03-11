@@ -41,6 +41,9 @@ The conversation continues:
     customer: we need 2 mopeds on Saturday
          IMR: ok, what time would you be starting your rental?
 
+    customer: do you take mastercard?
+         IMR: yes we accept credit cards, what time would you be starting your rental
+
     customer: 10am
          IMR: do you have experience with mopeds or motorcycles?
 
@@ -50,6 +53,23 @@ The conversation continues:
 What's happening here is a canonical example of a **structured conversational pathway**. There are a series of questions that need answers in order for something useful to take shape.
 
 This pattern exists in most conversations, someone needs to understand some context in order to deliver value in the dialog. Context is often the product of explicit questions and questions are often sequenced in a pathway with 'branching'.
+
+Notice also the question about credit cards was a deviation from the pathway. This happens very often in real conversations, the customer is not a robot. The probabilistic intent to handle the credit card question provided a response and then handed the conversational flow back to the structured pathway, seamlessly.
+
+Some of the customer messages in this conversation are pieces of information needed by the moped rental service. They could have been entered using multiple-choice, date-picker, etc. (formatted entry) or free-form (entity extraction).
+
+Some of the responses contained information specific to a question. In this way useful information flows in each direction in the conversation, and much of this is a non-trivial achievement, outright impossible in many chat-bot frameworks.
+
+**in10t is a framework for building conversational responses**
+
+in10t auto-response is bimodal: probabilistic (neural-network intent classification) and structured pathways (rules based). Context is captured in the conversation and accessible within an intent response (with either modality).
+
+The in10t framework is extensible: an intent can call out to your services to get additional context.
+The in10t framework is in the Cloud: nothing to install and maintain.
+
+Give it a try.
+
+
 
 
 
