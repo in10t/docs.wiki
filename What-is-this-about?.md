@@ -1,6 +1,8 @@
 <img src="http://in10t.org/images/in10t.png" width="250">
 # What is this about?
 
+in10t is a Cloud based services that let's you build real conversational responses.
+
 **Conversational Users Interfaces** (CUI) are the new paradigm shift for applications.
 
 In a CUI you converse with people and machines, the latter we will refer to as '_auto-response_', with 'chat-bot' as the somewhat sloppy colloquial term.
