@@ -59,5 +59,11 @@ curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_to
 
 After removing the response header info we have our main intents file. Have a look through it to understand the default intents.
 
+***
+Let's try to talk to our new bot persona using our Python [convenience function](https://github.com/in10t/docs/wiki/Services). Be sure to set the correct header information (eg. the new persona name: 'IMR').
 
+```
+from callBot import callBot
+callBot("Checking status of my order?", '1234')
+```
 
