@@ -63,7 +63,14 @@ After removing the response header info we have our main intents file. Have a lo
 Let's try to talk to our new bot persona using our Python [convenience function](https://github.com/in10t/docs/wiki/Services). Be sure to set the correct header information (eg. the new persona name: 'IMR').
 
 ```
-from callBot import callBot
-callBot("Checking status of my order?", '1234')
+$ python
+Python 3.5.2 (default, Sep 10 2016, 08:21:44) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from callBot import *
+>>> callBot("hi", '1234')
+{'response': "What is your full name?", 'response_type': 0}
+>>> callBot("Jim Bean", '1234')
+{'response': "Thanks for that information", 'response_type': 0}
 ```
 
