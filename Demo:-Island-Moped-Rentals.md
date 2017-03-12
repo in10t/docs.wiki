@@ -8,6 +8,7 @@ Estimated time to complete: 30mins
 The conversational patterns in this example will show:
 * working with intents: stateless and stateful
 * use of contextual information in responses
+* intent chaining
 * debugging intents
 * recalculating intent synapses
 
