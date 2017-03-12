@@ -161,3 +161,10 @@ Get status for intent synapse recalculations
 ```
 curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
 ```
+response:
+```
+{
+  "status": "No synapse recalculations in progress"
+}
+```
+
