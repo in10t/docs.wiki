@@ -222,7 +222,7 @@ We will now structure the intents we want to handle common questions. Create the
               },
             {"order": 20,
              "note": "handle same-day reservations",
-             "condition": "@session.ask_timeframe == 'today')",
+             "condition": "@session.ask_timeframe == 'today'",
              "replies": [ "Please call the office at 1-800-ISMOPED to make same-day reservation",
                           "Please call us at 1-800-ISMOPED to make reservation for today, thanks" ]
               },
@@ -322,4 +322,48 @@ callBot("do you happen to have motorcycles also?", "1234", debug=True)
  'response': 'We can get into that, let me ask a few questions first',
  'response_type': 0}
 ```
-We can see that the framework attempted to process our action in order 0 "refer_intent('I'd like to rent a moped')", but clearly we have a problem with single-quotes (look carefully). This needs to be changed to **"refer_intent('I\'d like to rent a moped')"** using backslash \' to escape the quote within the quotes.
+We can see that the framework attempted to process our action in order 0 "refer_intent('I'd like to rent a moped')", but clearly we have a problem with single-quotes (look carefully). This needs to be changed to **"refer_intent(\"I'd like to rent a moped\")"** using backslash \" to escape the double-quote within the quotes.
+
+Make this change to intents_mopeds.json and upload it again.
+
+```
+callBot("do you happen to have motorcycles also?", "1234", debug=False)
+{'response': 'We have several options, but let me understand some things first, When are you looking to rent?',
+ 'response_type': 0,
+ 'values': ['today',
+  'tomorrow',
+  'this weekend',
+  'next week',
+  "don't know yet"]}
+```
+Notice that for this intent (multiple-choice question) you get back the valid choices. This is important for front-end messaging platforms such as FB Messenger. We'll return to this in a bit.
+
+You can see that by answering **today** we get the correct response
+```
+callBot("today", "1234", debug=False)
+{'reply': 'Please call the office at 1-800-ISMOPED to make same-day reservation',
+ 'response_type': 0}
+```
+
+The rest of the conversation flows as expected
+```
+callBot("tomorrow", "1234", debug=False)
+{'ask': 'How many in your group will be driving mopeds?',
+ 'response_type': 0,
+ 'values': ['just me', '2', '3', 'more']}
+callBot("just me", "1234", debug=False)
+{'ask': 'Does whoever is renting have prior moped or motorcycle experience?',
+ 'response_type': 0,
+ 'values': ['yes', 'no']}
+callBot("yes I do", "1234", debug=True)
+{'debug': ["intent: ('moped_rental', 1.0)",
+  "50: condition: @session.experience == 'no'",
+  "100: condition: @session.ask_timeframe != 'today'",
+  "100: actions response: refer_intent('I know which moped I want')"],
+ 'response': 'We offer scooters from Vespa, Piaggio, Yamaha and Suzuki, Please select a moped to rent',
+ 'response_type': 0,
+ 'values': ['vespa', 'piaggio', 'yamaha', 'suzuki']
+```
+
+Notice in the last call (debug=True) we get referred to the intent to select a scooter. This is an example of intent chaining, individual intents can stand-alone and also be referred to by others.
+
