@@ -73,4 +73,22 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> callBot("Jim Bean", '1234')
 {'response': "Thanks for that information", 'response_type': 0}
 ```
+and play with some of the default intents...
+
+```
+>>> callBot("what is your name?", "7816408832")
+{'response': 'My name is IMR, Jim', 'response_type': 0}
+>>> callBot("what can you do for us?", "7816408832")
+{'response': "I'm figuring that out", 'response_type': 0}
+>>> callBot("where are you?", "7816408832")
+{'response': 'I am in the cloud', 'response_type': 0}
+>>> callBot("what is a moped?", "7816408832")
+{'response': 'moped is a motorbike that can be pedaled or driven by a low-powered gasoline engine, Was this helpful regarding moped?', 'response_type': 0}
+>>> callBot("are you real?", "7816408832")
+{'response': 'I have a big heart', 'response_type': 0}
+```
+The 'moped' definition is a dictionary lookup, you could have asked for any number of word definitions.
+
+As you can see, we should provide a more suitable response to the 'what can you do...?' pattern. All of these are defined in our intents.json structure.
+
 
