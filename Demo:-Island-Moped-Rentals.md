@@ -51,3 +51,13 @@ default conversational intents for a new persona
 
 * intents_questions.json
 default conversational questions
+
+You can download any of these files with the **/download** endpoint
+```
+curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json" > intents.json
+```
+
+After removing the response header info we have our main intents file. Have a look through it to understand the default intents.
+
+
+
