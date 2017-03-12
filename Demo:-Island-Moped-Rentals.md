@@ -301,4 +301,25 @@ curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "accou
   ]
 }
 ```
+Let's talk to our IMR chat-bot to see how it responds. We'll deliberately use language different from our intents.
+```
+callBot("hi, I'm wondering if you take cards?", "1234")
+{'response': 'We accept most major credit cards', 'response_type': 1}
+callBot("so what hours of operation do you run?", "1234")
+{'response': 'We are open 9am-6pm 7-days a week', 'response_type': 1}
 
+callBot("do you happen to have motorcycles also?", "1234")
+{'response': 'We can get into that, let me ask a few questions first', 'response_type': 0}
+```
+In the last question we expect the 'let me ask a few questions first' to refer us to another intent to gather info, but this didn't happen (there were no additional questions). So let's try the same with debug=True
+```
+callBot("do you happen to have motorcycles also?", "1234", debug=True)
+{'response': 'We can get into that, let me ask a few questions first', 'response_type': 0}
+{'debug': ["intent: ('moped_questions', 0.99643961573216133)",
+  '0: condition: True',
+  "Error in action: refer_intent('I'd like to rent a moped')",
+  'Error: invalid syntax (<unknown>, line 1)'],
+ 'response': 'We can get into that, let me ask a few questions first',
+ 'response_type': 0}
+```
+We can see that the framework attempted to process our action in order 0 "refer_intent('I'd like to rent a moped')", but clearly we have a problem with single-quotes (look carefully). This needs to be changed to **"refer_intent('I\'d like to rent a moped')"** using backslash \' to escape the quote within the quotes.
