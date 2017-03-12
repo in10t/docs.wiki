@@ -93,7 +93,7 @@ response:
 use escape sequence '\'' (single-quote, backslash, single-quote, single-quote) to embed single quotes into the sentence, eg. "msg":"What\''s up?"
 ___
 
-### /Dowload
+### /Download
 Download an intent file from your account/persona
 ```
 curl -i http://in10t.org/download-X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"intents_foo.json"}' -H "Content-Type: application/json" > intents_foo.json
@@ -105,7 +105,7 @@ response:
 
 ___
 
-### /Dowload (list)
+### /Download (list)
 List files for your account/persona
 ```
 curl -i http://in10t.org/download-X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"?"}' -H "Content-Type: application/json" > intents_foo.json
@@ -156,4 +156,8 @@ Date: Mon, 20 Feb 2017 20:38:54 GMT
 ```
 
 ___
-
+### /Status
+Get status for intent synapse recalculations
+```
+curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
+```
