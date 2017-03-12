@@ -105,7 +105,7 @@ Let's improve one of the intents in the intents.json structure, as follows:
 		],
          "responses": [
             {"order": 0,
-             "condition": "not element_in('context','session')",
+             "condition": "True",
              "replies": [
 		"I can help you with Island Moped Rentals",
 		"I help people rent mopeds",
@@ -130,4 +130,10 @@ the neural-network will rebuild itself with our new intent patterns, it has to r
 ```
 >>> callBot("what can you do?", '1234')
 {'response': 'I help people rent mopeds', 'response_type': 0}
+>>> callBot("how can you help us anyway?", "7816408832", debug=True)
+{'debug': ["intent: ('IMR_what', 0.90411509803267109)",
+ 'response': 'I help people rent mopeds',
+ 'response_type': 1}
 ```
+Notice the 2nd response_type of 1, because the pattern was a probabilistic match (not exact), debug=True shows you the probability to the IMR_what intent: 0.904 (relatively high).
+
