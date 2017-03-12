@@ -135,5 +135,149 @@ the neural-network will rebuild itself with our new intent patterns, it has to r
  'response': 'I help people rent mopeds',
  'response_type': 1}
 ```
-Notice the 2nd response_type of 1, because the pattern was a probabilistic match (not exact), debug=True shows you the probability to the IMR_what intent: 0.904 (relatively high).
+Notice the 2nd response_type of 1, because the pattern was a probabilistic match (not exact), debug=True shows you the probability to the IMR_what intent: 0.904 (relatively high). In this way the in10t framework classifies an input sentence with one of your specified intent structures.
+
+***
+We will structure the intents we want to handle common questions. Create the file intents_mopeds.json as per below.
+
+##intents_mopeds.json
+```
+{"intents": [
+	{"tag": "business_hours",
+         "patterns": [
+		"What times are you open",
+		"What are your hours",
+		"When are you open"
+	    ],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "replies": [
+		"We are open 9am-6pm 7-days a week",
+		"We are open every day from 9am to 6pm",
+		"9 in the morning 'til 6 in the afternoon, every day"
+			]
+              }
+            ]
+          },
+	{"tag": "payment_options",
+         "patterns": [
+		"Do you take credit cards",
+		"What are your payment options",
+		"Can I pay with a card"
+	    ],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "replies": [
+		"We accept most major credit cards",
+		"Most major credit cards are accepted, no personal checks please",
+		"VISA, Mastercard, most major credit cards accepted"
+			]
+              }
+            ]
+          },
+
+	{"tag": "moped_questions",
+         "patterns": [
+		"Which mopeds do you have",
+		"What types of mopeds can I rent",
+		"Do you also have motorcycles",
+		"Which brands of mopeds do you offer"
+		],
+         "responses": [
+            {"order": 0,
+             "condition": "True",
+             "replies": [
+		"We can get into that, let me ask a few questions first",
+		"If I may ask a few questions first",
+		"We have several options, but let me understand some things first"
+			],
+             "note": "we refer to the intent to work through a rental",
+             "actions": [ "refer_intent('I'd like to rent a moped')" ]
+              }
+            ]
+        },
+
+	{"tag": "moped_rental",
+         "patterns": [
+		"I'd like to rent a moped",
+		"How can I rent a moped on the island",
+		"Can we rent a bike today",
+		"We would like to rent a moped this weekend"
+		],
+
+         "responses": [ 
+            {"order": 10,
+             "condition": "True",
+             "asks": [
+		"When are you looking to rent?", 
+		"What's your desired rental timeframe?"
+		     ],
+             "variable": "ask_timeframe",
+             "values": "today,tomorrow,this weekend,next week,don't know yet"
+              },
+            {"order": 20,
+             "note": "handle same-day reservations",
+             "condition": "@session.ask_timeframe == 'today')",
+             "replies": [ "Please call the office at 1-800-ISMOPED to make same-day reservation",
+                          "Please call us at 1-800-ISMOPED to make reservation for today, thanks" ]
+              },
+            {"order": 30,
+             "condition": "@session.ask_timeframe != 'today'",
+             "asks": [
+		"How many moped operators in your group?", 
+		"How many in your group will be driving mopeds?"
+		     ],
+             "variable": "ask_renters",
+             "values": "just me, 2, 3, more"
+              },
+            {"order": 40,
+             "condition": "@session.ask_timeframe != 'today'",
+             "asks": [
+		"Does everyone renting have experience with mopeds or motorcycles?", 
+		"Does whoever is renting have prior moped or motorcycle experience?"
+		     ],
+             "variable": "ask_experience",
+             "values": "yes,no"
+              },
+           {"order": 50,
+             "note": "handle no experience",
+             "condition": "@session.experience == 'no'",
+             "replies": [ "Please watch this video to learn the basics: https://www.youtube.com/watch?v=5guouIjrJmM",
+                          "We suggest watching this video to prepare: https://www.youtube.com/watch?v=5guouIjrJmM" ]
+              },
+           {"order": 100,
+             "note": "jump to selection intent",
+             "condition": "@session.ask_timeframe != 'today'",
+             "actions": [ "refer_intent('I know which moped I want')" ]
+              }
+            ]
+          },
+
+	{"tag": "moped_selection",
+         "patterns": [
+		"I know which moped I want",
+		"I want to choose the moped",
+		"I am ready to select my moped"
+		],
+         "responses": [
+           { "order": 10,
+             "condition": "True",
+             "replies": [ "We offer scooters from Vespa, Piaggio, Yamaha and Suzuki",
+                          "We have available scooters by Vespa, Piaggio, Yamaha and Suzuki" ]
+           },
+           { "order": 20,
+                "asks": [
+	       	   "Which type of moped would you like to rent?", 
+		   "Please select a moped to rent"
+		        ],
+                "variable": "ask_brand",
+                "values": "vespa,piaggio,yamaha,suzuki"
+           }
+          ]
+        }
+    ]
+}
+```
 
