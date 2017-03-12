@@ -3,40 +3,6 @@
 
 in10t services end-points
 
-We'll use a simple Python convenience function to encapsulate our services.
-
-**callBot.py**
-```
-import requests, json
-
-URL = 'http://in10t.org/call'
-# insert your credentials here
-ACCESS_TOKEN = 'your_token'
-ACCOUNT = 'foo'
-# specify the persona
-PERSONA = 'frst'
-
-def callBot(msg, userID):
-    if debug:
-        payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID, "msg":msg, "debug":""}
-    else:
-        payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID, "msg":msg}
-    headers = {'content-type': 'application/json'}
-    response = requests.post(URL, data=json.dumps(payload), headers=headers)
-    if response.ok:
-        return response.json()
-```
-
-```
-$ python
-Python 3.5.2 (default, Sep 10 2016, 08:21:44) 
-[GCC 5.4.0 20160609] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from callBot import *
->>> callBot("hi", "1234")
-{'response': 'Hi, thanks for checking in', 'response_type': 0}
-```
-
 ___
 
 ### /Register
@@ -79,9 +45,38 @@ ___
 ### /Call
 Call the persona for a response
 
+We'll use a simple Python convenience function to encapsulate our call endpoint
+
+**callBot.py**
 ```
-from callBot import callBot
-callBot("Hi", '1234')
+import requests, json
+
+URL = 'http://in10t.org/call'
+# insert your credentials here
+ACCESS_TOKEN = 'your_token'
+ACCOUNT = 'foo'
+# specify the persona
+PERSONA = 'frst'
+
+def callBot(msg, userID):
+    if debug:
+        payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID, "msg":msg, "debug":""}
+    else:
+        payload = {"access_token":ACCESS_TOKEN, "account":ACCOUNT, "persona":PERSONA, "userID":userID, "msg":msg}
+    headers = {'content-type': 'application/json'}
+    response = requests.post(URL, data=json.dumps(payload), headers=headers)
+    if response.ok:
+        return response.json()
+```
+
+```
+$ python
+Python 3.5.2 (default, Sep 10 2016, 08:21:44) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from callBot import *
+>>> callBot("hi", "1234")
+{'response': 'Hi, thanks for checking in', 'response_type': 0}
 ```
 
 or
