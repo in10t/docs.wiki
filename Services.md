@@ -27,6 +27,16 @@ def callBot(msg, userID):
         return response.json()
 ```
 
+```
+$ python
+Python 3.5.2 (default, Sep 10 2016, 08:21:44) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from callBot import *
+>>> callBot("hi", "1234")
+{'response': 'Hi, thanks for checking in', 'response_type': 0}
+```
+
 ___
 
 ### /Register
