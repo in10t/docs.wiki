@@ -76,19 +76,58 @@ Type "help", "copyright", "credits" or "license" for more information.
 and play with some of the default intents...
 
 ```
->>> callBot("what is your name?", "7816408832")
+>>> callBot("what is your name?", '1234')
 {'response': 'My name is IMR, Jim', 'response_type': 0}
->>> callBot("what can you do for us?", "7816408832")
+>>> callBot("what can you do for us?", '1234')
 {'response': "I'm figuring that out", 'response_type': 0}
->>> callBot("where are you?", "7816408832")
+>>> callBot("where are you?", '1234')
 {'response': 'I am in the cloud', 'response_type': 0}
->>> callBot("what is a moped?", "7816408832")
+>>> callBot("what is a moped?", '1234')
 {'response': 'moped is a motorbike that can be pedaled or driven by a low-powered gasoline engine, Was this helpful regarding moped?', 'response_type': 0}
->>> callBot("are you real?", "7816408832")
+>>> callBot("yes", '1234')
+{'response': 'thank you for letting me know', 'response_type': 0}
+>>> callBot("are you real?", '1234')
 {'response': 'I have a big heart', 'response_type': 0}
 ```
 The 'moped' definition is a dictionary lookup, you could have asked for any number of word definitions.
 
 As you can see, we should provide a more suitable response to the 'what can you do...?' pattern. All of these are defined in our intents.json structure.
 
+Let's improve one of the intents in the intents.json structure, as follows:
+```
+        {"tag": "IMR_what",
+         "patterns": [
+		"What can you do",
+		"What do you do",
+		"how can you help",
+		"What can you do for us",
+		"What good are you"
+		],
+         "responses": [
+            {"order": 0,
+             "condition": "not element_in('context','session')",
+             "replies": [
+		"I can help you with Island Moped Rentals",
+		"I help people rent mopeds",
+		"I'm here to help with moped rentals"
+		]
+              }
+            ]
+          },
+```
+then we upload the file...
 
+```
+$ curl -i http://in10t.org/upload -X POST -F name=intents.json -F access_token="your_token" -F account=foo -F persona=IMR -F files=@intents.json
+
+{
+  "status": "upload successful to ../Bot/MyAccount/IMR/intents.json : updating synapses"
+}
+
+```
+the neural-network will rebuild itself with our new intent patterns, it has to rebuild the entire network for this persona. Usually takes under a minute for a relatively new persona.
+
+```
+>>> callBot("what can you do?", '1234')
+{'response': 'I help people rent mopeds', 'response_type': 0}
+```
