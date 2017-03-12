@@ -9,6 +9,7 @@ The conversational patterns in this example will show:
 * working with intents: stateless and stateful
 * use of contextual information in responses
 * debugging intents
+* recalculating intent synapses
 
 ***
 
@@ -121,7 +122,7 @@ then we upload the file...
 $ curl -i http://in10t.org/upload -X POST -F name=intents.json -F access_token="your_token" -F account=foo -F persona=IMR -F files=@intents.json
 
 {
-  "status": "upload successful to ../Bot/MyAccount/IMR/intents.json : updating synapses"
+  "status": "upload successful to ../Bot/foo/IMR/intents.json : updating synapses"
 }
 
 ```
@@ -138,9 +139,11 @@ the neural-network will rebuild itself with our new intent patterns, it has to r
 Notice the 2nd response_type of 1, because the pattern was a probabilistic match (not exact), debug=True shows you the probability to the IMR_what intent: 0.904 (relatively high). In this way the in10t framework classifies an input sentence with one of your specified intent structures.
 
 ***
-We will structure the intents we want to handle common questions. Create the file intents_mopeds.json as per below.
+### Step 3 Handle our moped rental common questions
 
-##intents_mopeds.json
+We will now structure the intents we want to handle common questions. Create the file intents_mopeds.json as per below.
+
+###intents_mopeds.json
 ```
 {"intents": [
 	{"tag": "business_hours",
@@ -278,6 +281,24 @@ We will structure the intents we want to handle common questions. Create the fil
           ]
         }
     ]
+}
+```
+and upload the new intents file
+```
+curl -i http://in10t.org/upload -X POST -F name=intents_mopeds.json -F access_token="your_token" -F account=foo -F persona=IMR -F files=@intents_mopeds.json
+
+{
+  "status": "upload successful to ../Bot/foo/IMR/intents.json : updating synapses"
+}
+```
+you can check on the status of synapse recalculations, which take place when you add/edit an intent pattern. This process usually takes 1-2minues, depending on the number of patterns for all of your intents.
+```
+curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json"
+
+{
+  "status": [
+    "recalcing synapses for foo_IMR_1234"
+  ]
 }
 ```
 
