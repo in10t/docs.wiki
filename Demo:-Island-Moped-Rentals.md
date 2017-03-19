@@ -323,7 +323,13 @@ callBot("do you happen to have motorcycles also?", "1234", debug=True)
  'response': 'We can get into that, let me ask a few questions first',
  'response_type': 0}
 ```
-We can see that the framework attempted to process our action in order 0 "refer_intent('I'd like to rent a moped')", but clearly we have a problem with single-quotes (look carefully). This needs to be changed to **"refer_intent(\"I'd like to rent a moped\")"** using backslash \" to escape the double-quote within the quotes.
+We can see that the framework attempted to process our action in order 0 "refer_intent('I'd like to rent a moped')", but clearly we have a problem with single-quotes (look carefully). 
+
+This needs to be changed to:
+```
+"refer_intent(\"I'd like to rent a moped\")" 
+```
+using _backslash+doublequote_ to escape the double-quote within the quotes.
 
 Make this change to intents_mopeds.json and upload it again.
 
