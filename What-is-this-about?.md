@@ -15,8 +15,8 @@ Conversations are obviously not random, they are not solely a collection of stat
 **A real conversation between two people** has properties which a CUI needs to deliver on:
 * some parts (intents) of a conversation are probabilistic
 * some intents of a conversation are structured
-* some entities (elements) of a conversation are about acquiring information
-* some elements of a conversation are about delivering information
+* some aspects of a conversation are about acquiring information
+* some aspects of a conversation are about delivering information
 * some responses are human or human augmented
 
 ***
