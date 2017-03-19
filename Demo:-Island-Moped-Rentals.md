@@ -323,7 +323,7 @@ callBot("do you happen to have motorcycles also?", "1234", debug=True)
  'response': 'We can get into that, let me ask a few questions first',
  'response_type': 0}
 ```
-We can see that the framework attempted to process our action in order 0 "refer_intent('I'd like to rent a moped')", but clearly we have a problem with single-quotes (look carefully). 
+We can see that the framework attempted to process our action in order 0 "refer_intent('I'd like to rent a moped')", but clearly we have a problem with multiple embedded single-quotes (look carefully). 
 
 This needs to be changed to:
 ```
@@ -372,5 +372,5 @@ callBot("yes I do", "1234", debug=True)
  'values': ['vespa', 'piaggio', 'yamaha', 'suzuki']
 ```
 
-Notice in the last call (debug=True) we get referred to the intent to select a scooter. This is an example of intent chaining, individual intents can stand-alone and also be referred to by others.
+Notice in the last call (debug=True) we get referred to the intent to select a scooter. This is an example of **intent chaining**, individual intents can stand-alone and also be referred to by others.
 
