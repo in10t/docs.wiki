@@ -23,15 +23,15 @@ Conversations are obviously not random, they are not solely a collection of stat
 
 Let's look at a common conversation, between a customer and an 'expert' providing help on a service, in this case the service is **island moped rentals** ('IMR').
 
->     customer: hello there
->          IMR: Hi, how can I help you today?
+    customer: hello there
+         IMR: Hi, how can I help you today?
 
->     customer: can I reserve a moped this weekend?
->          IMR: happy to help you with that, I don't believe you've rented with us before, correct?
+    customer: can I reserve a moped this weekend?
+         IMR: happy to help you with that, I don't believe you've rented with us before, correct?
 
 Right up front we have a probabilistic intent (a greeting), which generated a simple response. Most auto-response frameworks handle this quite well. Same with the follow-on question, another probabilistic intent (a specific question). The response here is significant as it deals with the element of *context*: if the customer (name, cell #) is an existing customer then the answer is different than if they are new. This is crucial.
 
-Therefore what we have even from the very beginning of a real conversation is a *contextual* response, the context is **not**, again: not in the conversation but rather in some 'system' of record.
+Therefore what we have even from the very beginning of a real conversation is a *contextual* response, the context is **not**, again: not in the conversation but rather in some other existing 'system'.
 
 Here, in a trivial example we see the failure of so-called 'end-to-end' approaches, which deal only with probabilistic sequences of words. The slightest whiff of context renders them inept.
 
@@ -81,6 +81,13 @@ The in10t framework is:
 *  **re-entrant**: conversations can flow between probabilistic and structured
 *  **modular**: intents can easily be chained
 *  **fun**: experiment with responses that improve the conversational flow
+
+The framework can be 'shimmed' to work with SMS, FB Messenger or other messaging clients.
+
+<img src="http://in10t.org/images/quick-replies.png" width="250">
+
+
+***
 
 [Give it a try...](https://github.com/in10t/docs/wiki)
 
