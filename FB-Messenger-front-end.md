@@ -1,6 +1,6 @@
 A Flask web-app to route messages to/from FB messenger
 
-Handles standard messaging as well as 'quick-reply' buttons
+Handles standard messaging as well as 'quick-reply' buttons for multiple-choice responses
 
 <img src="http://in10t.org/images/quick-replies.png" width="250">
 
