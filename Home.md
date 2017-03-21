@@ -2,7 +2,8 @@
 
 # Documentation 
 
-##[Table of Contents](https://github.com/in10t/docs/wiki/Table-of-Contents)
+
+## [Table of Contents](https://github.com/in10t/docs/wiki/Table-of-Contents)
 
 ## Quick start - 4 simple steps to "Hello World"
 
