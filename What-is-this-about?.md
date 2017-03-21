@@ -21,13 +21,13 @@ Conversations are obviously not random, they are not solely a collection of stat
 
 ***
 
-Let's look at a common conversation, between a customer and an 'expert' providing help on a service, in this case the service is island moped rentals ('IMR').
+Let's look at a common conversation, between a customer and an 'expert' providing help on a service, in this case the service is **island moped rentals** ('IMR').
 
-    customer: hello there
-         IMR: Hi, how can I help you today?
+>     customer: hello there
+>          IMR: Hi, how can I help you today?
 
-    customer: can I reserve a moped this weekend?
-         IMR: happy to help you with that, I don't believe you've rented with us before, correct?
+>     customer: can I reserve a moped this weekend?
+>          IMR: happy to help you with that, I don't believe you've rented with us before, correct?
 
 Right up front we have a probabilistic intent (a greeting), which generated a simple response. Most auto-response frameworks handle this quite well. Same with the follow-on question, another probabilistic intent (a specific question). The response here is significant as it deals with the element of *context*: if the customer (name, cell #) is an existing customer then the answer is different than if they are new. This is crucial.
 
