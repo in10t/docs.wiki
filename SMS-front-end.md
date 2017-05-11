@@ -1,10 +1,12 @@
 <img src="http://in10t.org/images/in10t.png" width="250">
+
 # SMS front-end
 
 We can front-end in10t for SMS messaging using Twilio
 
 We can create a simple wrapper for our web-services call, [from our quick-start guide](https://github.com/in10t/docs/wiki).
-###callBot.py###
+
+### callBot.py
 ```
 import requests, json
 
