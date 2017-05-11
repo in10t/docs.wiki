@@ -1,4 +1,5 @@
 <img src="http://in10t.org/images/in10t.png" width="250">
+
 ### Anatomy of an Intent
 
 Each intent is a json structure within an intents file within a persona. 
