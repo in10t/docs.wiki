@@ -53,6 +53,14 @@ Each response is a step in the intent's conversational flow. Responses can be re
 
 ___
 
+**Order**
+
+‘Order’ within an intents json structure is the sequential order for a response. An intent can have one of many responses, each response with an order and condition. In this way an intent can do multiple things _sequentially and conditionally_.
+
+‘Order’ is the sequential order in which each response is processed i.e. a response within an intents json structure whose order has a value of 5, gets processed before a response whose order has a value of 10.
+
+___
+
 **Condition**
 
 Each response has a condition that is evaluated before the response is processed, in this way the conversational flow can easily 'branch' based on information, either persisted or from the current session.
