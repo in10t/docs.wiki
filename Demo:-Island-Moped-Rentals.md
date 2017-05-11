@@ -146,6 +146,7 @@ Notice the 2nd response_type of 1, because the pattern was a probabilistic match
 We will now structure the intents we want to handle common questions. Create the file intents_mopeds.json as per below.
 
 ###intents_mopeds.json
+
 ```
 {"intents": [
 	{"tag": "business_hours",
