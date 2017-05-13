@@ -49,7 +49,8 @@ ___
 
 **Responses**
 
-Each response is a step in the intent's conversational flow. Responses can be replies, questions, specific actions (eg. remembering information) or a referral to another intent.
+Each response is a step in the intent's conversational flow. 
+Responses can be replies, questions, specific actions (eg. remembering information) or a referral to another intent.
 
 ___
 
@@ -68,6 +69,14 @@ Each response has a condition that is evaluated before the response is processed
 The simplest condition is: `"condition": "True"`
 
 Conditions can check for session information, user information, entity extracted data, etc.
+
+___
+
+Each response may also [optionally] have the following:
+
+**note**
+
+A note about the intent or ordered step within the intent
 
 
 
