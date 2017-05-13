@@ -13,7 +13,7 @@ ___
 
 **Persona**
 
-Each persona is a collection of intent structures which describe conversational flow
+Each persona is a collection of intent structures which describe conversational flow . When a persona is created by an account, initial json files are created in it by default: intents.json, intents_questions.json, intents_onramp.json. They are default conversational intents which you can modify and extend.
 
 ___
 
