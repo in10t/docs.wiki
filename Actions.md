@@ -25,3 +25,7 @@ Here are some examples.
 ## Error handling
 
 Errors in action definition will return an error, for example:
+
+**$ curl -i http://in10t.org/eval -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first", "action":"this is invalid"}' -H "Content-Type: application/json"**
+
+**"'this' is not defined for expression 'this is invalid'"**
