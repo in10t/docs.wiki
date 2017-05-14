@@ -65,6 +65,8 @@ Responses can be replies, questions, specific actions (eg. remembering informati
 
 "actions": [ "element_set('session', 'some_variable', 'foo')", 
              "element_del('session', 'some_variable')" ]
+
+[See Actions documentation for more info.](https://github.com/in10t/docs/wiki/Actions)
 ___
 
 **Order**
