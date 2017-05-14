@@ -31,3 +31,19 @@ Errors in action definition will return an error, for example:
 $ curl -i http://in10t.org/eval -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first", "action":"this is invalid"}' -H "Content-Type: application/json"
 
 **"'this' is not defined for expression 'this is invalid'"**
+
+$ curl -i http://in10t.org/eval -X POST -d '{"access_token":"678ca5621f", "account":"Account", "persona":"one", "userID":"1234",  "action":"@user.name"}' -H "Content-Type: application/json"
+
+**Amy Smith**
+
+Note the @namespace.element syntax to retrieve the most recent value. You can use #namespace.element to retrieve all time/value pairs, or first(#namespace.element) to retrieve the first.
+
+$ curl -i http://in10t.org/eval -X POST -d '{"access_token":"678ca5621f", "account":"Account", "persona":"one", "userID":"1234",  "action":"#user.name"}' -H "Content-Type: application/json"
+
+[
+  {
+    "date": "05/11/2017", 
+    "value": "Jim Beans"
+  }
+]
+
