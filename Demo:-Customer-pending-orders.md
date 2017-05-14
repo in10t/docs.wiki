@@ -427,7 +427,7 @@ Let's enhance our 'check_orders' intent to check for orders and respond accordin
              "condition": "element_in('order','session')",
              "note": "if order element is in session then we have pending order",
              "replies": [
-		"The pending order is @session.order"
+		"The pending order is [@session.order]"
 		]
             },
             {"order": 20,
