@@ -52,6 +52,18 @@ ___
 Each response is a step in the intent's conversational flow. 
 Responses can be replies, questions, specific actions (eg. remembering information) or a referral to another intent.
 
+### Example of replies:
+
+"replies": [ "Thank you for that information", "Appreciate that info, thanks" ]
+
+### Example of questions:
+
+"asks": [ "What is your full name?" ]
+
+### Example of actions: (set a variable and delete it)
+
+"actions": [ "element_set('session', 'some_variable', 'foo')"
+             "element_del('session', 'some_variable')" ]
 ___
 
 **Order**
