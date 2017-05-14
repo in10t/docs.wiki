@@ -170,7 +170,7 @@ response:
 ```
 
 ___
-### /eval
+### /Eval
 Get status for intent synapse recalculations
 ```
 curl -i http://in10t.org/eval -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first", "action":"@user.name"}' -H "Content-Type: application/json"
