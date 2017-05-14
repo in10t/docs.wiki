@@ -6,10 +6,14 @@ The in10t framework is a Cloud-based auto-response service, allowing you to buil
 
 ## Intent Actions
 
-An intent action is a valid statement that evaluates to a value. Here are some examples.
+An intent action is a valid statement that evaluates to a value. Often actions are evaluating or operating on variable. In the in10t framework variables are longitudinal elements (date/value pairs) within namespaces.
+
+Here are some examples.
 
 **"True"**  - "true"
 
 **"False"** - "false"
 
 **element_set('session', 'variable', 'foo')**   - sets an element (a variable) in session namespace to 'foo'
+
+**element_set('session', 'adult', 0 if age(@user.dob) < 21 else 1 )**  - sets an element to 1 if user is adult age
