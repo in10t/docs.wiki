@@ -6,7 +6,9 @@ The in10t framework is a Cloud-based auto-response service, allowing you to buil
 
 ## Intent Actions
 
-An intent action is a valid statement that evaluates to a value. Often actions are evaluating or operating on variable. In the in10t framework variables are longitudinal elements (date/value pairs) within namespaces.
+An intent action is a valid statement that evaluates to a value. Often actions are evaluating or operating on variable. 
+
+In the in10t framework variables are longitudinal elements (date/value pairs) within namespaces.
 
 Here are some examples.
 
@@ -26,6 +28,6 @@ Here are some examples.
 
 Errors in action definition will return an error, for example:
 
-**$ curl -i http://in10t.org/eval -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first", "action":"this is invalid"}' -H "Content-Type: application/json"**
+$ curl -i http://in10t.org/eval -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first", "action":"this is invalid"}' -H "Content-Type: application/json"
 
 **"'this' is not defined for expression 'this is invalid'"**
