@@ -62,7 +62,7 @@ Responses can be replies, questions, specific actions (eg. remembering informati
 
 ### Example of actions: (set a variable and delete it)
 
-"actions": [ "element_set('session', 'some_variable', 'foo')"
+"actions": [ "element_set('session', 'some_variable', 'foo')", 
              "element_del('session', 'some_variable')" ]
 ___
 
