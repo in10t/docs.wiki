@@ -40,10 +40,10 @@ Note the @namespace.element syntax to retrieve the most recent value. You can us
 
 $ curl -i http://in10t.org/eval -X POST -d '{"access_token":"678ca5621f", "account":"Account", "persona":"one", "userID":"1234",  "action":"#user.name"}' -H "Content-Type: application/json"
 
-[
+**[
   {
     "date": "05/11/2017", 
     "value": "Jim Beans"
   }
-]
+]**
 
