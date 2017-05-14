@@ -10,10 +10,18 @@ An intent action is a valid statement that evaluates to a value. Often actions a
 
 Here are some examples.
 
-**"True"**  - "true"
-
-**"False"** - "false"
+**True**  - "true"
 
 **element_set('session', 'variable', 'foo')**   - sets an element (a variable) in session namespace to 'foo'
 
 **element_set('session', 'adult', 0 if age(@user.dob) < 21 else 1 )**  - sets an element to 1 if user is adult age
+
+**element_del('session', 'foo')** - deletes an element from the namespace
+
+**refer_intent('what hours is the store open')** - refers to another intent by pattern
+
+**restore_thread()** - returns conversation to pending question(s)
+
+## Error handling
+
+Errors in action definition will return an error, for example:
