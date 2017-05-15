@@ -14,7 +14,8 @@ Here are some examples.
 
 **True**  - "true"
 
-**element_set('session', 'variable', 'foo')**   - sets an element (a variable) in session namespace to 'foo'
+```element_set('session', 'variable', 'foo')```
+sets an element (a variable) in session namespace to 'foo'
 
 **element_set('session', 'adult', 0 if age(@user.dob) < 21 else 1 )**  - sets an element to 1 if user is adult age
 
