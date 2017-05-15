@@ -51,5 +51,15 @@ curl -i http://in10t.org/download POST -d '{"file":"data/user_1234.json", "acces
 Let's try setting a namespace.element, we'll use the action ```element_set('session', 'variable', 'foo')``` however in the curl command it will be necessary to escape double-quote for the parameters, as follows:
 
 ```
-curl -i http://0.0.0.0:5000/eval -X POST -d '{"access_token":"4417ace428", "account":"MyAccount", "persona":"one", "userID":"1234",  "action":"element_set(\"session\", \"variable\", \"foo\")", "debug":""}' -H "Content-Type: application/json"
+curl -i http://0.0.0.0:5000/eval -X POST -d '{"action":"element_set(\"session\", \"variable\", \"foo\", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
+```
+
+We can now see the new longitudinal data:
+
+```
+curl -i http://0.0.0.0:5000/eval -X POST -d '{"action":"@session.variable", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
+```
+
+```
+"foo"
 ```
