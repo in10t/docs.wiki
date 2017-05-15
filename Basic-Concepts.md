@@ -57,6 +57,10 @@ Responses can be replies, questions, specific actions (eg. remembering informati
 
 ```"replies": [ "Thank you for that information", "Appreciate that info, thanks" ]```
 
+```"replies": [ "Thank you [@user.name] for that information", "Appreciate that info [@user.first_name], thanks" ]```
+
+[More information on longitudinal data.](https://github.com/in10t/docs/wiki/Longitudinal-Data)
+
 ### Example of questions:
 
 ```"asks": [ "What is your full name?" ]```
@@ -86,6 +90,10 @@ Each response has a condition that is evaluated before the response is processed
 The simplest condition is: `"condition": "True"`
 
 Conditions can check for session information, user information, entity extracted data, etc.
+
+```"condition": [ "element_in('variable','session')" ]```
+
+[More information on longitudinal data.](https://github.com/in10t/docs/wiki/Longitudinal-Data)
 
 ___
 
