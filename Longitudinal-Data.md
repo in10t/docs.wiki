@@ -15,8 +15,11 @@ You can define any number of namespaces, the **'session'** namespace will not ha
 ### Some common syntax used with longitudinal data
 
 ```@namespace.element```  the most recent value
+
 ```#namespace.element```  the list of values over time
+
 ```first(#namespace.element)```   the first value
+
 ```date(last(#namespace.element))```   the date of the last value
 
 You can see files for a given persona/user with the /download endpoint with the '?' file parameter:
