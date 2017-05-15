@@ -28,11 +28,9 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"678ca
 ```
 You can easily view the data file for the user as follows:
 
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"data/user_1234.json", "access_token":"678ca5621f", "account":"Account", "persona":"one"}' -H "Content-Type: application/json"
-```
-```
-{
+```curl -i http://in10t.org/download -X POST -d '{"file":"data/user_1234.json", "access_token":"678ca5621f", "account":"Account", "persona":"one"}' -H "Content-Type: application/json"```
+
+```{
     "first_name": [
         {
             "date": "05/11/2017",
@@ -45,5 +43,4 @@ curl -i http://in10t.org/download -X POST -d '{"file":"data/user_1234.json", "ac
             "value": "Jim Beans"
         }
     ]
-}
-```
+}```
