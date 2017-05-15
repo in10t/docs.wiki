@@ -43,10 +43,21 @@ curl -i http://in10t.org/download POST -d '{"file":"data/user_1234.json", "acces
     "name": [
         {
             "date": "05/11/2017",
-            "value": "JAmy Smith"
+            "value": "Amy Smith"
         }
     ]
 }
+
+Let's view the first name through an action:
+
+```
+curl -i http://0.0.0.0:5000/eval -X POST -d '{"action":"@user.first_name", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
+```
+
+```
+"Amy"
+```
+
 ```
 Let's try setting a namespace.element, we'll use the action ```element_set('session', 'variable', 'foo')``` however in the curl command it will be necessary to escape double-quotes for each parameter, as follows:
 
