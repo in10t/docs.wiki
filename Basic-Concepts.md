@@ -55,16 +55,16 @@ Responses can be replies, questions, specific actions (eg. remembering informati
 
 ### Example of replies:
 
-"replies": [ "Thank you for that information", "Appreciate that info, thanks" ]
+```"replies": [ "Thank you for that information", "Appreciate that info, thanks" ]```
 
 ### Example of questions:
 
-"asks": [ "What is your full name?" ]
+```"asks": [ "What is your full name?" ]```
 
 ### Example of actions: (set a variable and delete it)
 
-"actions": [ "element_set('session', 'some_variable', 'foo')", 
-             "element_del('session', 'some_variable')" ]
+```"actions": [ "element_set('session', 'some_variable', 'foo')", 
+             "element_del('session', 'some_variable')" ]```
 
 [See Actions documentation for more info.](https://github.com/in10t/docs/wiki/Actions)
 ___
