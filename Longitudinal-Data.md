@@ -6,7 +6,9 @@ The in10t framework is a Cloud-based auto-response service, allowing you to buil
 
 ## Data
 
-The key to stateful intents is longitudinal data. Data captured over time is called a 'time-series' and is a list of date/value pairs. Each user that has provided some information (eg. their name) has data in a file named 'data/user_1234.json' where '1234' is their user #.
+The key to stateful intents is longitudinal data. Data captured over time is called a 'time-series' and is a list of date/value pairs. 
+
+Each user that has provided some information (eg. their name) has data in a file named 'data/user_1234.json' where '1234' is their user #.
 
 Data is accessed by named elements within namespaces, for example: **user.name**
 
