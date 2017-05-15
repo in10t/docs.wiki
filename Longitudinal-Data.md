@@ -22,6 +22,9 @@ You can define any number of namespaces, the **'session'** namespace will not ha
 
 ```date(last(#namespace.element))```   the date of the last value
 
+
+***
+
 You can see files for a given persona/user with the /download endpoint with the '?' file parameter:
 
 ```
