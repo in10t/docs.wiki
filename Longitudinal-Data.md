@@ -11,7 +11,7 @@ The key to stateful intents is longitudinal data. Each user that has provided so
 You can see files for a given persona/user with the /download endpoint with the '?' file parameter:
 
 ```
-curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
+curl -i http://in10t.org/download POST -d '{"file":"?", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
 ```
 
 ```
@@ -29,7 +29,7 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
 You can easily view the data file for the user as follows:
 
 ```
-curl -i http://in10t.org/download -X POST -d '{"file":"data/user_1234.json", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"```
+curl -i http://in10t.org/download POST -d '{"file":"data/user_1234.json", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"```
 ```
 
 ```
@@ -37,14 +37,15 @@ curl -i http://in10t.org/download -X POST -d '{"file":"data/user_1234.json", "ac
     "first_name": [
         {
             "date": "05/11/2017",
-            "value": "Jim"
+            "value": "Amy"
         }
     ],
     "name": [
         {
             "date": "05/11/2017",
-            "value": "Jim Beans"
+            "value": "JAmy Smith"
         }
     ]
 }
 ```
+
