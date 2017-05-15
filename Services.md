@@ -21,7 +21,7 @@ ___
 ### /Setup
 Setup your account
 ```
-$ curl -i http://in10t.org/setup-X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' -H "Content-Type: application/json" 
+$ curl -i http://in10t.org/setup -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' -H "Content-Type: application/json" 
 ```
 
 response:
@@ -97,7 +97,7 @@ ___
 ### /Download
 Download an intent file from your account/persona
 ```
-curl -i http://in10t.org/download-X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"intents_foo.json"}' -H "Content-Type: application/json" > intents_foo.json
+curl -i http://in10t.org/download -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"intents_foo.json"}' -H "Content-Type: application/json" > intents_foo.json
 ```
 
 response:
@@ -109,7 +109,7 @@ ___
 ### /Download (list)
 List files for your account/persona
 ```
-curl -i http://in10t.org/download-X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"?"}' -H "Content-Type: application/json" > intents_foo.json
+curl -i http://in10t.org/download -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "file":"?"}' -H "Content-Type: application/json" > intents_foo.json
 ```
 
 response:
