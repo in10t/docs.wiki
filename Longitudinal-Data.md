@@ -48,7 +48,7 @@ curl -i http://in10t.org/download POST -d '{"file":"data/user_1234.json", "acces
     ]
 }
 ```
-Let's try setting a namespace.element, we'll use the action ```element_set('session', 'variable', 'foo')``` however in the curl command it will be necessary to escape double-quote for the parameters, as follows:
+Let's try setting a namespace.element, we'll use the action ```element_set('session', 'variable', 'foo')``` however in the curl command it will be necessary to escape double-quotes for each parameter, as follows:
 
 ```
 curl -i http://0.0.0.0:5000/eval -X POST -d '{"action":"element_set(\"session\", \"variable\", \"foo\", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
@@ -63,3 +63,5 @@ curl -i http://0.0.0.0:5000/eval -X POST -d '{"action":"@session.variable", "acc
 ```
 "foo"
 ```
+
+Try setting the variable with another value and then view the list of longitudinal values with ```#session.variable```
