@@ -59,7 +59,6 @@ curl -i http://0.0.0.0:5000/eval -X POST -d '{"action":"@user.first_name", "acce
 "Amy"
 ```
 
-```
 Let's try setting a namespace.element, we'll use the action ```element_set('session', 'variable', 'foo')``` however in the curl command it will be necessary to escape double-quotes for each parameter, as follows:
 
 ```
