@@ -6,7 +6,7 @@ The in10t framework is a Cloud-based auto-response service, allowing you to buil
 
 ## Intent Actions
 
-An intent action is a valid statement that evaluates to a value. Often actions are evaluating or operating on variable. 
+An intent action is a valid statement that evaluates to a value. Often actions are evaluating or operating on variable ([longitudinal data](https://github.com/in10t/docs/wiki/Longitudinal-Data)).
 
 In the in10t framework variables are longitudinal elements (date/value pairs) within namespaces.
 
