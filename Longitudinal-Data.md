@@ -97,4 +97,6 @@ curl -i http://0.0.0.0:5000/eval -X POST -d '{"action":"@session.variable", "acc
 
 Try setting the variable with another value and then view the list of longitudinal values with ```#session.variable```
 
-You can check if an element exists in a namespace with: ```element_in('element','namespace')``` this is typically used in a **condition**.
+You can check if an element exists in a namespace with: ```element_in('element','namespace')``` this is typically used in a **condition**. Of course you can also check the absence of an element with ```not element_in('element','namespace')```
+
+
