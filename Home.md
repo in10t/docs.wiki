@@ -10,6 +10,8 @@
 To use the in10t framework, make **REST** calls from **code**, from your favorite **web-services client**, browser REST **add-on** or **curl**
 
 For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)
+
+In this introduction we'll use curl so you can see each call cleanly.
 ___
 
 ### Step 1: Register using your cell # 
