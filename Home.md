@@ -36,12 +36,14 @@ response:
 `{ "access_token": "your_token", 
   "status": "ok" } `
 
-Make note of **your access token**, you will use this alongside your **account name** for services calls
+Make note of your **access token**, you will use this alongside your **account name** for services calls
 
 ___
 
 ### Step 3: Create your first bot persona 
 (note: insert your **account name** instead of 'foo' and use your **access token**)
+
+Use a name for your bot persona, inset this name instead of 'first'. Your bot can have multiple persona, each with its own intents.
 
 > $ curl -i http://in10t.org/create -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json"
 
