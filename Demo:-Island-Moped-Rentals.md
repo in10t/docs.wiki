@@ -18,9 +18,8 @@ The conversational patterns in this example will show:
 ### Step 1 Create a new persona
 
 (note: use your access_token and account name)
-```
-curl -i http://in10t.org/create -X POST -d '{"persona":"IMR", "access_token":"your_token", "account":"foo"}' -H "Content-Type: application/json"
-```
+
+> curl -i http://in10t.org/create -X POST -d '{"persona":"IMR", "access_token":"your_token", "account":"foo"}' -H "Content-Type: application/json"
 
 `{
   "status": "persona successfully created"
@@ -33,9 +32,8 @@ curl -i http://in10t.org/create -X POST -d '{"persona":"IMR", "access_token":"yo
 
 It's useful to see the list of default intents files from our persona create step above. To do this we use the **/download** endpoint with a **"file":"?"** parameter.
 
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json"
-```
+> curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json"
+
 we can now see a list of files created for the new persona:
 
 `{
@@ -56,9 +54,8 @@ default conversational intents for a new persona
 default conversational questions
 
 You can download any of these files with the **/download** endpoint
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json" > intents.json
-```
+
+> curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json" > intents.json
 
 After removing the response header info we have our main intents file. Have a look through it to understand the default intents.
 
