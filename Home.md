@@ -7,7 +7,7 @@
 
 ## Quick start - 4 simple steps to "Hello World"
 
-Make REST calls from code, from your favorite web-services client, browser add-on or curl
+To use the in10t framework, make **REST** calls from **code**, from your favorite **web-services client**, browser REST **add-on** or **curl**
 
 For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)
 ___
