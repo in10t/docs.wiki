@@ -23,7 +23,7 @@ response:
 
 ` { "status": "ok" } `
 
-You'll receive a text message on your cell with an access code.
+You'll receive a text message on your cell with your **access code**.
 ___
 
 ### Step 2: Setup your account
