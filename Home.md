@@ -14,20 +14,20 @@ For Chrome we recommend [Advanced Rest Client](https://chrome.google.com/webstor
 In this introduction we'll use curl so you can see each call cleanly.
 ___
 
-### Step 1: Register using your cell # 
+### Step 1: Register using **your cell # **
 (note: insert your cell # instead of '1115559999')
 
 > $ curl -i http://in10t.org/register -X POST -d '{"cellnum":"1115559999"}' -H "Content-Type: application/json" 
-
 
 response:
 
 ` { "status": "ok" } `
 
+You'll receive a text message on your cell with an access code.
 ___
 
 ### Step 2: Setup your account
-(note: insert your account name instead of 'foo' and use code sent in prior step )
+(note: insert your account name instead of 'foo' and **use code sent in prior step** )
 
 > $ curl -i http://in10t.org/setup -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' -H "Content-Type: application/json"
 
@@ -36,7 +36,7 @@ response:
 `{ "access_token": "your_token", 
   "status": "ok" } `
 
-Make note of your access token, you will use this alongside your account name for services calls
+Make note of **your access token**, you will use this alongside your account name for services calls
 
 ___
 
