@@ -151,7 +151,7 @@ Our new file is now on our list:
   ]
 }`
 
-So now we can call the bot with a new userID and our **/call** endpoint, this would be an ID from your system, perhaps a cell #, an account # or some other unique value:
+So now we can call the bot with a new userID and our **/call** endpoint, this would be an ID from your system, perhaps a cell #, an account # or some other _unique_ value:
 
 > curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 
@@ -317,7 +317,7 @@ callBot("can I use my Mastercard?", '1234')
 
 ### Step 5 Prepare external web-service to get order information
 
-Returning now to our 'check_orders' intent, it needs to lookup order information in _your_ system, this means it needs to make a web-service call to find out if the customer has a pending order.
+Returning now to our 'check_orders' intent, it needs to lookup order information in _your_ system, this means it needs to make a web-service call (to a backend service you provide) find out if the customer has a pending order.
 
 You can setup a web-service anyway you like, in this demo we'll use [pythonanywhere](https://www.pythonanywhere.com), get your own account for free and try it out. Create a **Flask web-app** and insert the web-service call as follows:
 
