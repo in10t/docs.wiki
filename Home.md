@@ -15,9 +15,9 @@ In this introduction we'll use curl so you can see each call cleanly.
 ___
 
 ### Step 1: Register using **your cell # **
-(note: insert your cell # instead of '1115559999')
+(note: insert your cell # instead of '_1115559999_')
 
-> $ curl -i http://in10t.org/register -X POST -d '{"cellnum":"1115559999"}' -H "Content-Type: application/json" 
+> $ curl -i http://in10t.org/register -X POST -d '{"cellnum":"_1115559999_"}' -H "Content-Type: application/json" 
 
 response:
 
