@@ -117,9 +117,8 @@ Let's improve one of the intents in the intents.json structure, as follows:
 ```
 then we upload the file...
 
+> curl -i http://in10t.org/upload -X POST -F name=intents.json -F access_token="your_token" -F account=foo -F persona=IMR -F files=@intents.json
 ```
-$ curl -i http://in10t.org/upload -X POST -F name=intents.json -F access_token="your_token" -F account=foo -F persona=IMR -F files=@intents.json
-
 {
   "status": "upload successful to ../Bot/foo/IMR/intents.json : updating synapses"
 }
@@ -284,17 +283,17 @@ We will now structure the intents we want to handle common questions. Create the
 }
 ```
 and upload the new intents file
-```
-curl -i http://in10t.org/upload -X POST -F name=intents_mopeds.json -F access_token="your_token" -F account=foo -F persona=IMR -F files=@intents_mopeds.json
 
+> curl -i http://in10t.org/upload -X POST -F name=intents_mopeds.json -F access_token="your_token" -F account=foo -F persona=IMR -F files=@intents_mopeds.json
+```
 {
   "status": "upload successful to ../Bot/foo/IMR/intents.json : updating synapses"
 }
 ```
 you can check on the status of synapse recalculations, which take place when you add/edit an intent pattern. This process usually takes 1-2minues, depending on the number of patterns for all of your intents.
-```
-curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json"
 
+> curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"IMR"}' -H "Content-Type: application/json"
+```
 {
   "status": [
     "recalcing synapses for foo_IMR_1234"
