@@ -8,9 +8,8 @@ ___
 
 ### /Register
 Register with in10t using your cell #
-```
-$ curl -i http://in10t.org/register -X POST -d '{"cellnum":"1115559999"}' -H "Content-Type: application/json"
-```
+
+> $ curl -i http://in10t.org/register -X POST -d '{"cellnum":"1115559999"}' -H "Content-Type: application/json"
 
 response:
 
@@ -20,9 +19,8 @@ ___
 
 ### /Setup
 Setup your account
-```
-$ curl -i http://in10t.org/setup -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' -H "Content-Type: application/json" 
-```
+
+> $ curl -i http://in10t.org/setup -X POST -d '{"code":"1234", "account":"foo", "cellnum":"1115559999"}' -H "Content-Type: application/json" 
 
 response:
 
@@ -33,9 +31,8 @@ ___
 
 ### /Create
 Create a persona in your account
-```
-$ curl -i http://in10t.org/create -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json"
-```
+
+> $ curl -i http://in10t.org/create -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json"
 
 response:
 
@@ -82,9 +79,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 or
 
-```
- $ curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
-```
+> $ curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
 
 response:
 
@@ -96,9 +91,8 @@ ___
 
 ### /Download
 Download an intent file from your account/persona
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"intents_foo.json", "access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json" > intents_foo.json
-```
+
+> curl -i http://in10t.org/download -X POST -d '{"file":"intents_foo.json", "access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json" > intents_foo.json
 
 response:
 
@@ -108,9 +102,8 @@ ___
 
 ### /Download (list)
 List files for your account/persona
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json" > intents_foo.json
-```
+
+> curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json" > intents_foo.json
 
 response:
 
@@ -121,9 +114,8 @@ ___
 ### /Upload
 Upload an intent file to your account/persona
 (the -F params are for a multi-part form post with file)
-```
-curl -i http://in10t.org/upload -X POST -F name=intents_foo.json -F access_token="your_token" -F account=foo -F persona=first -F files=@intents_foo.json 
-```
+
+> curl -i http://in10t.org/upload -X POST -F name=intents_foo.json -F access_token="your_token" -F account=foo -F persona=first -F files=@intents_foo.json 
 
 response:
 
@@ -159,9 +151,9 @@ Date: Mon, 20 Feb 2017 20:38:54 GMT
 ___
 ### /Status
 Get status for intent synapse recalculations
-```
-curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
-```
+
+> curl -i http://in10t.org/status -X POST -d '{"access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
+
 response:
 ```
 {
@@ -172,10 +164,10 @@ response:
 ___
 ### /Eval
 Get status for intent synapse recalculations
-```
-curl -i http://in10t.org/eval -X POST -d '{"action":"@user.name", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
-```
+
+> curl -i http://in10t.org/eval -X POST -d '{"action":"@user.name", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
+
 response:
 ```
-"Amy Smith"
+
 ```
