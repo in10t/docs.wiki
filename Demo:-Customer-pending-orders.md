@@ -373,7 +373,7 @@ if __name__ == '__main__':
 
 ```
 
-You can ping this service to make sure it works, be sure to use user prefix to pythonanywhere in the url
+You can ping this service to make sure it works, be sure to use **your user prefix** to pythonanywhere in the url (instead of 'you.')
 
 ```
 curl -i http://you.pythonanywhere.com/call -X POST -d '{"userID":"1234", "session":{}}' -H "Content-Type: application/json"
