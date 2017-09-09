@@ -14,7 +14,7 @@ Data is accessed by named elements within namespaces, for example: **user.name**
 
 You can define any number of namespaces, a special **'session'** namespace will not have long-term persistence and be used for session information.
 
-### Some common syntax used with longitudinal data
+### Some common syntax used
 
 ```@namespace.element```  the most recent value
 
@@ -77,7 +77,7 @@ Let's try setting a namespace.element, we'll use the action ```element_set('sess
 
 > curl -i http://in10t.org/eval -X POST -d '{"action":"element_set(\"session\", \"variable\", \"foo\")", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
 
-We can now see the new longitudinal data:
+We can now see the new data:
 
 > curl -i http://in10t.org/eval -X POST -d '{"action":"@session.variable", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
 
@@ -85,7 +85,7 @@ We can now see the new longitudinal data:
 "foo"
 ```
 
-Try setting the variable with another value and then view the list of longitudinal values with ```#session.variable```
+Try setting the variable with another value and then view the list of values with ```#session.variable```
 
 You can check if an element exists in a namespace with: ```element_in('element','namespace')``` this is typically used in a **condition**. Of course you can also check the absence of an element with ```not element_in('element','namespace')```
 
