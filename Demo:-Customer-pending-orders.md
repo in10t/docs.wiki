@@ -17,7 +17,7 @@ The conversational patterns in this example will show:
 
 ### Step 1 Create a new persona
 
-(note: use your access_token and account name)
+(note: **use your access_token and account name**)
 
 > curl -i http://in10t.org/create -X POST -d '{"persona":"Demo", "access_token":"your_token", "account":"foo"}' -H "Content-Type: application/json"
 
