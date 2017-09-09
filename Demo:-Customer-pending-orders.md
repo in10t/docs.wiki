@@ -18,9 +18,8 @@ The conversational patterns in this example will show:
 ### Step 1 Create a new persona
 
 (note: use your access_token and account name)
-```
-curl -i http://in10t.org/create -X POST -d '{"persona":"Demo", "access_token":"your_token", "account":"foo"}' -H "Content-Type: application/json"
-```
+
+> curl -i http://in10t.org/create -X POST -d '{"persona":"Demo", "access_token":"your_token", "account":"foo"}' -H "Content-Type: application/json"
 
 `{
   "status": "persona successfully created"
@@ -33,9 +32,9 @@ curl -i http://in10t.org/create -X POST -d '{"persona":"Demo", "access_token":"y
 
 It's useful to see the list of default intents files from our persona create step above. To do this we use the **/download** endpoint with a **"file":"?"** parameter.
 
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
-```
+
+> curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
+
 we can now see a list of files created for the new persona:
 
 `{
@@ -56,9 +55,9 @@ default conversational intents for a new persona
 default conversational questions
 
 You can download any of these files with the **/download** endpoint
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"intents_onramp.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > intents_onramp.json
-```
+
+> curl -i http://in10t.org/download -X POST -d '{"file":"intents_onramp.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > intents_onramp.json
+
 
 After removing the response header info we have our onramp structure for this persona. The on-ramp structure provides a set of steps for the pattern 'take my basic information', which is called by the system with each new user.
 
@@ -90,9 +89,9 @@ For now, let's assume that the on-ramp asks for the user's first/last name, this
 ```
 
 You can download the default intents structure as follows:
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > intents.json
-```
+
+> curl -i http://in10t.org/download -X POST -d '{"file":"intents.json", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" > intents.json
+
 
 We want to create a new intents file with its own structure to handle the customer checking on pending orders. Simply create a new file called 'intents_orders.json' on your system, we will upload it once it's ready.
 
@@ -127,9 +126,9 @@ Let's start with a simple reply to typical conversational pattern for checking o
 ```
 
 We use the **/upload** endpoint to upload this to our account/persona. Notice the slightly different parameter structure as this is a multi-part POST with a file.
-```
-curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json
-```
+
+> curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json
+
 
 `{
   "status": "upload successful to ../Bot/MyAccount/one/intents_orders.json : updating synapses"
@@ -141,9 +140,7 @@ Remember you can setup upload to happen automatically with any file-change in yo
 
 Our new file is now on our list:
 
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
-```
+> curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 
 `{
   "files": [
@@ -156,9 +153,9 @@ curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_
 
 So now we can call the bot with a new userID and our **/call** endpoint, this would be an ID from your system, perhaps a cell #, an account # or some other unique value:
 
-```
-curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
+> curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 
+```
 {
   "response": "What is your full name?", 
   "response_type": 0
@@ -167,15 +164,13 @@ curl -i http://in10t.org/call -X POST -d '{"msg":"hello", "userID":"1234", "acce
 
 Notice that the default on-ramp is insisting on acquiring the user's full name, so let's provide that.
 
-```
-curl -i http://in10t.org/call -X POST -d '{"msg":"Jim Bean", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
-```
+> curl -i http://in10t.org/call -X POST -d '{"msg":"Jim Bean", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
 
 We can now ask about our orders:
 
-```
-curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" 
+> curl -i http://in10t.org/call -X POST -d '{"msg":"Checking status of my order?", "userID":"1234", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json" 
 
+```
 {
   "response": "Sure thing, happy to check on that", 
   "response_type": 0
@@ -208,9 +203,8 @@ callBot("Checking status of my order?", '1234', debug=True)
 Something important happened while our new user on-ramped, the system gather a new piece of information: their name.
 We can see this information in a file located in the /data subdirectory, as follows:
 
-```
-curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
-```
+> curl -i http://in10t.org/download -X POST -d '{"file":"?", "access_token":"your_token", "account":"foo", "persona":"Demo"}' -H "Content-Type: application/json"
+
 
 `{
   "files": [
@@ -306,9 +300,7 @@ Let's add to our intent_orders structure, additional intents to handle common qu
 
 and upload your changes
 
-```
-curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json
-```
+> curl -i http://in10t.org/upload -X POST -F name=intents_orders.json -F access_token="your_token" -F account=foo -F persona=Demo -F files=@intents_orders.json
 
 And now we can ask more questions
 
