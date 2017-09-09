@@ -121,7 +121,7 @@ response:
 
 `(the file contents)`
 
-If you want changed files in your directory to automatically be uploaded use this bash script:
+If you want edited (changed) files in your directory to automatically be uploaded use this bash script:
 
 **x.sh**
 ```
