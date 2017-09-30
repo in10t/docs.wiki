@@ -85,6 +85,27 @@ response:
 
 ___
 
+## Here's a convenience script to use for Bot messages, replace your token, account and persona in the curl statement
+
+```
+#!/bin/bash
+curl -i http://in10t.org/call -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"'"$1"'"}' "Content-Type: application/json"
+
+$ ./msg.sh "are you a robot?"
+HTTP/1.1 201 CREATED
+Content-Type: application/json
+Content-Length: 59
+Date: Sat, 30 Sep 2017 16:29:24 GMT
+
+{
+  "reply": "I have a big heart", 
+  "response_type": 0
+}
+
+```
+
+___
+
 ## Here's the same call from Python
 ```
 import requests, json
