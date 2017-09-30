@@ -91,7 +91,9 @@ replace your token, account and persona in the curl statement
 ```
 #!/bin/bash
 curl -i http://in10t.org/call -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first", "userID":"1234",  "msg":"'"$1"'"}' "Content-Type: application/json"
-
+```
+example:
+```
 $ ./msg.sh "are you a robot?"
 HTTP/1.1 201 CREATED
 Content-Type: application/json
@@ -102,7 +104,6 @@ Date: Sat, 30 Sep 2017 16:29:24 GMT
   "reply": "I have a big heart", 
   "response_type": 0
 }
-
 ```
 
 ___
