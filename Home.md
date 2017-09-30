@@ -85,7 +85,8 @@ response:
 
 ___
 
-## Here's a convenience script to use for Bot messages, replace your token, account and persona in the curl statement
+## Here's a convenience script to use for Bot messages
+replace your token, account and persona in the curl statement
 
 ```
 #!/bin/bash
