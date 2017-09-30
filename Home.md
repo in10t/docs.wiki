@@ -43,7 +43,7 @@ ___
 ### Step 3: Create your first bot persona 
 (note: insert your **account name** instead of 'foo' and use your **access token**)
 
-Use a name for your bot persona, inset this name instead of 'first'. Your bot can have multiple persona, each with its own intents.
+Use a name for your bot persona, insert this name instead of 'first'. Your bot can have multiple persona, each with its own intents.
 
 > $ curl -i http://in10t.org/create -X POST -d '{"access_token":"your_token", "account":"foo", "persona":"first"}' -H "Content-Type: application/json"
 
