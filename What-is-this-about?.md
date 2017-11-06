@@ -80,6 +80,7 @@ The in10t framework is:
 *  **in the Cloud**: nothing to install and maintain
 *  **re-entrant**: conversations can flow between probabilistic and structured
 *  **modular**: intents can easily be chained
+*  **textual**: intent definitions are not restricted to visualizations (nice for demos but don't scale)
 *  **fun**: experiment with responses that improve the conversational flow
 
 The framework can be 'shimmed' to work with SMS, FB Messenger or other messaging clients.
