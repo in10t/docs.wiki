@@ -33,23 +33,18 @@ returns conversation to pending question(s)
 
 Errors in action definition will return an error, for example:
 
-```
-$ curl -i http://in10t.org/eval -X POST -d '{"action":"nonsense", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
-```
+> $ curl -i http://in10t.org/eval -X POST -d '{"action":"nonsense", "access_token":"your_token", "account":"MyAccount", "persona":"first"}' -H "Content-Type: application/json"
+
 
 **"'this' is not defined for expression 'this is invalid'"**
 
-```
-$ curl -i http://in10t.org/eval -X POST -d '{"action":"@user.name", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
-```
+> $ curl -i http://in10t.org/eval -X POST -d '{"action":"@user.name", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
 
 **Amy Smith**
 
 Note the ```@namespace.element``` syntax to retrieve the most recent value. You can use ```#namespace.element``` to retrieve all time/value pairs, or ```first(#namespace.element)``` to retrieve the first in the list.
 
-```
-$ curl -i http://in10t.org/eval -X POST -d '{"action":"#user.name", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
-```
+> $ curl -i http://in10t.org/eval -X POST -d '{"action":"#user.name", "access_token":"your_token", "account":"MyAccount", "persona":"first", "userID":"1234"}' -H "Content-Type: application/json"
 
 **[
   {
