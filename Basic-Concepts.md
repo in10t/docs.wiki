@@ -93,7 +93,7 @@ Conditions can check for session information, user information, entity extracted
 
 ```"condition": [ "element_in('variable','session')" ]```
 
-[More information on longitudinal data.](https://github.com/in10t/docs/wiki/Longitudinal-Data)
+[More information on longitudinal data.](https://github.com/in10t/docs/wiki/Persistent-Data)
 
 ___
 
