@@ -59,7 +59,7 @@ Responses can be replies, questions, specific actions (eg. remembering informati
 
 ```"replies": [ "Thank you [@user.name] for that information", "Appreciate that info [@user.first_name], thanks" ]```
 
-[More information on longitudinal data.](https://github.com/in10t/docs/wiki/Longitudinal-Data)
+[More information on longitudinal data.](https://github.com/in10t/docs/wiki/Persistent-Data)
 
 ### Example of questions:
 
